@@ -1,15 +1,15 @@
 # partner-papers
 
-An agent skill for Claude that writes an investment partnership's papers and letters the way a careful owner would: the answer first, in plain words, with the bad number before the good one.
+An agent skill for Claude that writes an investment firm's papers and letters the way a careful owner would: the answer first, in plain words, with the bad number before the good one.
 
-It is for small partnerships and investment companies that write to their own partners: annual and interim letters, a first letter, research notes that answer one question, and public versions of the same.
+It is for small investment firms that write to their own partners: annual and interim letters, a first letter, research notes that answer one question, and public versions of the same.
 
 ## What it does
 
 1. **Asks before it writes.** A letter starts with a short discussion that fills a brief of questions. Nothing goes into a letter that the partners did not give.
 2. **Gets the plan approved.** One question, a draft summary, four to six headings, the proof for each. The partners say yes before a draft exists.
 3. **Writes bottom line first.** The answer opens the paper and every section (Barbara Minto's Pyramid Principle).
-4. **Borrows the candour of the Nomad Investment Partnership letters.** Mistakes early and priced, businesses explained through what their customers do, everything judged over years. It takes the moves and never the sentences.
+4. **Borrows the candour of the Nomad letters.** Mistakes early and priced, businesses explained through what their customers do, everything judged over years. It takes the moves and never the sentences.
 5. **Keeps sentences short.** About 16 words a sentence and 50 a paragraph. This helps every reader, including readers with dyslexia.
 6. **Checks its own draft.** `scripts/check.mjs` looks for signs of AI writing, house-rule breaks, public-edition breaks and reading rhythm.
 7. **Builds the PDF.** `scripts/build.mjs` makes a plain A4 paper: a cover page, then text. A fenced `pie` block draws a simple chart of how the money is spread.
@@ -66,4 +66,4 @@ node partner-papers/scripts/build.mjs draft.md --out out
 - Code and text: MIT, see `LICENSE`.
 - `partner-papers/assets/ai-signs.json` is adapted from Wikipedia's "Signs of AI writing" (WikiProject AI Cleanup) and is shared under CC BY-SA 4.0.
 - The font is Manrope, under the SIL Open Font Licence (`partner-papers/assets/fonts/OFL.txt`).
-- The Nomad Investment Partnership letters by Nick Sleep and Qais Zakaria are the style inspiration. None of their text is included.
+- The Nomad letters by Nick Sleep and Qais Zakaria are the style inspiration. None of their text is included.
