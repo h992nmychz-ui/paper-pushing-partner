@@ -1,5 +1,5 @@
 {
- "about": "Patterns for scripts/check.mjs. group: tell (signs of AI writing), house (plain house style), public (public-edition rules). level: hard fails a draft at one hit; soft counts toward the AI-tell density; weak is listed but not counted, because human writers use it too. nomadHits: hits in 112,000 words of the Nomad Investment Partnership letters (human text written before chatbots), used to calibrate the levels. A house profile can add its own items in its tells.json.",
+ "about": "Patterns for scripts/check.mjs. group: tell (signs of AI writing), house (plain house style), public (public-edition rules). level: hard fails a draft at one hit; soft counts toward the AI-tell density; weak is listed but not counted, because human writers use it too. nomadHits: hits in 112,000 words of the Nomad letters (human text written before chatbots), used to calibrate the levels. A house profile can add its own items in its tells.json.",
  "built": "2026-12-10",
  "sources": {
   "wikipedia": "Wikipedia: Signs of AI writing (WP:AISIGNS), revision 1390631252, plus linked pages, read 10 Dec 2026",

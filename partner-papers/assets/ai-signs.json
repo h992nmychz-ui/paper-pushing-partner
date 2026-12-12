@@ -954,7 +954,7 @@
     "id": "comments.formal-letter-openers",
     "category": "comments",
     "name": "Formal openers: \"I am writing to\", \"Dear Sir/Madam\"",
-    "description": "Weaker letter formulas. \"Dear Partners\" is normal for a partnership letter and is not matched.",
+    "description": "Weaker letter formulas. \"Dear Partners\" is normal for a firm letter and is not matched.",
     "patterns": [
       "\\bI am writing to (?:request|inform|express|ask|follow up|share|respectfully)\\b",
       "\\bdear (?:sir|madam|sir\\/madam|sir or madam|editors?|hiring manager)\\b"
