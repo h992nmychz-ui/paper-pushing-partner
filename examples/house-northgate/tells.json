@@ -1,7 +1,7 @@
 {
  "about": "Northgate's own patterns for the checker (example).",
  "items": [
-  { "id": "fund-word", "group": "house", "level": "soft", "label": "\"fund\" (we are a partnership)", "patterns": ["\\bfunds?\\b"], "fix": "Write \"partnership\". \"Fund\" is fine only for someone else's fund." },
+  { "id": "fund-word", "group": "house", "level": "soft", "label": "\"fund\" (we are a firm)", "patterns": ["\\bfunds?\\b"], "fix": "Write \"firm\". \"Fund\" is fine only for someone else's fund." },
   { "id": "rejected-self", "group": "house", "level": "hard", "label": "phrasing the partners rejected", "patterns": ["\\bexcited to announce\\b", "\\bto be honest\\b"], "fix": "Say the thing plainly." }
  ]
 }
