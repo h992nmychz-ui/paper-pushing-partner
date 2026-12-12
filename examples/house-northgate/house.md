@@ -10,7 +10,7 @@ A made-up firm, to show what a house profile holds. Copy this folder to `~/.part
 ## Exact wording
 
 - Sign-off: "Signed off by the partners of Northgate Partners, 14 Jan 2027."
-- We are "an investment firm". We do not call ourselves a fund.
+- We are "a firm". We do not call ourselves a fund.
 
 ## Never
 
