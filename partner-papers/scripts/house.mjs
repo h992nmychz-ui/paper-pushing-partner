@@ -6,8 +6,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve, isAbsolute } from 'node:path';
 
 export const DEFAULTS = {
-  name: 'The Partnership',            // how the firm is named in running text and in the PDF title
-  logoMain: 'Partnership',            // the bold word of the masthead logo
+  name: 'The Firm',            // how the firm is named in running text and in the PDF title
+  logoMain: 'Firm',            // the bold word of the masthead logo
   logoSub: '',                        // small words beside it; use | for a line break, e.g. "Investment|Management"
   footer: 'Private and confidential. For the partners only.',
   signoff: 'Signed off by the partners, {date}.',

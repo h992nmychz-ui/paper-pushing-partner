@@ -322,7 +322,7 @@ if (edition === 'public') {
   const perfRe = /([+−-]?\d+(?:[.,]\d+)?\s?(?:%|per cent|percent))/g;
   for (const b of scanBlocks.filter(b => !b.back)) for (const m of b.text.matchAll(perfRe)) {
     const ctx = b.text.slice(Math.max(0, m.index - 90), m.index + 60);
-    if (/\b(return(s|ed)?|performance|portfolio|we (made|gained|lost|returned)|gain(ed)?|beat|outperform(ed)?|underperform(ed)?|since inception|since we started|compound(ed)?|our (result|year)|the partnership|the core|the shipping part|NAV|rose|fell|was up|was down|MSCI World|index)\b/i.test(ctx)) add('public', 'hard', 'performance-figure', 'performance figure in a public piece', b.line, snippetAt(b.text, m.index, m[0].length), 'Public pieces carry no performance figures.');
+    if (/\b(return(s|ed)?|performance|portfolio|we (made|gained|lost|returned)|gain(ed)?|beat|outperform(ed)?|underperform(ed)?|since inception|since we started|compound(ed)?|our (result|year)|the (?:firm|partner\w+)|the core|the shipping part|NAV|rose|fell|was up|was down|MSCI World|index)\b/i.test(ctx)) add('public', 'hard', 'performance-figure', 'performance figure in a public piece', b.line, snippetAt(b.text, m.index, m[0].length), 'Public pieces carry no performance figures.');
   }
   if (PAPER && !/is for information only and is not investment advice|not investment advice/i.test(raw) && !/^disclaimer:/im.test(raw)) add('structure', 'weak', 'disclaimer', 'no disclaimer line in the text (the builder adds the house line)', 0, '', 'Fine if built with scripts/build.mjs, which adds it.');
 }
