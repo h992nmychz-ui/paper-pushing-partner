@@ -61,7 +61,7 @@ House patterns and names are edited directly in the house profile. There is no b
       "level": "soft",
       "label": "\"fund\" used for the firm",
       "patterns": ["\\bour fund\\b", "\\bthe fund\\b"],
-      "fix": "We invest our own capital. Write \"the firm\" or \"the partnership\".",
+      "fix": "We invest our own capital. Write \"the firm\" or \"the firm\".",
       "case": true
     }
   ]

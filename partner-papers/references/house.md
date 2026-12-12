@@ -112,7 +112,7 @@ List them with the reason and what to write instead. Put each one in `tells.json
 
 | Never write | Why | Write instead |
 |---|---|---|
-| "fund", when the firm invests only its own capital | implies other people's money | investment company, partnership |
+| "fund", when the firm invests only its own capital | implies other people's money | investment company, firm |
 | opportunity, massive, game-changer, clearly, obviously, guaranteed, picks | hype or advice | the number |
 | strong, robust, compelling, unique, world-class, best-in-class | empty praise | what is strong, and by how much |
 | "we study", "our method is", "we explore" | established firms do not announce a method | we invest, we own, we follow |
