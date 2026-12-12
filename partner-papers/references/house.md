@@ -173,7 +173,7 @@ Run these on every draft before handing it back. The checker covers parts of 2, 
 1. **First line.** Sentence one states the call or finding with its number, in 25 words or fewer, and the In brief says the same. A reader who stops after three lines knows what the firm thinks.
 2. **Wall.** Mean sentence 16 words or fewer (hard 18), at most a quarter over 25 words, none over 35. Paragraphs about 50 words (hard: mean 70, none over 110). A heading within every 300 words. Three or more related numbers sit in a table.
 3. **AI tells.** No dashes, arrows or hashtags. No hook, "we are watching", question opening or closing line, "your turn", "As X investors, we", aphorism, pull quote, "Here's why", numbered or decorative mini headings, or empty praise. At most one "X, not Y".
-4. **Established firm.** It reads like a long-standing investment firm. No "we study", "our method is", "we explore", founding story or claims about ourselves.
+4. **Established firm.** It reads like a long-standing firm. No "we study", "our method is", "we explore", founding story or claims about ourselves.
 5. **Newcomer.** An investor who has never looked at the industry understands every sentence. Each term is explained where it first appears, and the link to the business is stated. A specialist finds no error.
 6. **Decision.** Every paragraph supports or changes the decision. History, method and process are cut. Nothing is said twice. No claim arrives before its evidence.
 7. **Numbers.** Every number has a unit, a period and a source. Sources sit in a grouped list at the end. Weak ones say "unverified". Views say "we expect" or "our judgement". Each figure matches wherever it appears.
