@@ -1,8 +1,8 @@
 # partner-papers
 
-An agent skill for Claude that writes an investment firm's papers and letters the way a careful owner would: the answer first, in plain words, with the bad number before the good one.
+An agent skill for Claude that writes research papers and letters people can trust: the answer first, in plain words, with the bad number before the good one.
 
-It is for small investment firms that write to their own partners: annual and interim letters, a first letter, research notes that answer one question, and public versions of the same.
+It does two jobs. Research papers that answer one question ("why is this company doing X now?"), with sources. And letters to the people who back you or work with you: annual and interim letters, a first letter, and public versions of the same. Analysts, students, founders, clubs and small firms can all use it.
 
 ## What it does
 
