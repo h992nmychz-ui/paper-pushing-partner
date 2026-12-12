@@ -1,0 +1,1702 @@
+[
+  {
+    "id": "content.significance-legacy",
+    "category": "content",
+    "name": "Undue emphasis on significance, legacy and broader trends",
+    "description": "Inflates an ordinary fact by saying what it represents, marks, reflects or contributes to in a bigger story. Page list: stands/serves as, is a testament/reminder, a crucial/pivotal/vital/significant/key role or moment, underscores/highlights its importance/significance, reflects broader, symbolizing its ongoing/enduring/lasting, contributing to the, setting the stage for, marking/shaping the, represents/marks a shift, key turning point, evolving landscape, focal point, indelible mark, deeply rooted, forms part of the wider, distinction matters because. Examples add: marking a pivotal moment, represented a significant shift, was part of a broader movement, solidify its role as a regional hub, highlights the enduring legacy, the transformative power, contributes to the broader history, plays a role in the ecosystem, rich cultural heritage, preserving this ... is vital. Appears even for mundane facts (etymology, population). Since mid-2026 it is often attached to a source (\"the continued appearance of X reflects the importance of Y\").",
+    "patterns": [
+      "\\b(?:stands?|stood|serves?|served) as (?:a |an )?(?:enduring |lasting |powerful |vivid |living |clear )?(?:testament|reminder|symbol|beacon|cornerstone|bridge|focal point|catalyst)\\b",
+      "\\b(?:is|was|are|were|remains?) (?:a |an )(?:enduring |lasting |powerful |living |clear )?reminder (?:of|that)\\b",
+      "\\b(?:a |an |the )?(?:crucial|pivotal|vital|significant|key|central|instrumental|defining|seminal) (?:role|moment|turning point|juncture|milestone)\\b",
+      "\\b(?:underscor|highlight|emphasi[sz])(?:es|ed|ing|e|s)? (?:its|their|his|her|the|this|that)? ?(?:growing |enduring |continued |ongoing |broader |critical )?(?:importance|significance|relevance|centrality|legacy)\\b",
+      "\\breflect(?:s|ed|ing)? (?:the |a )?(?:broader|wider|larger|growing|ongoing|evolving|enduring)\\b",
+      "\\bsymboli[sz](?:es|ed|ing|e) (?:its|their|the|his|her)? ?(?:ongoing|enduring|lasting|continued)\\b",
+      "\\bsetting the stage for\\b",
+      "\\bmark(?:s|ed|ing)? (?:a|the|an) (?:pivotal|significant|key|major|new|turning|watershed|defining|historic|decisive|notable) (?:moment|shift|point|chapter|era|milestone|step|departure)\\b",
+      "\\brepresent(?:s|ed|ing)? (?:a |an )?(?:significant |major |fundamental |notable |broader |key )?(?:shift|departure|turning point|milestone)\\b",
+      "\\bkey turning point\\b",
+      "\\b(?:ever[- ])?evolving (?:landscape|world|environment|ecosystem)\\b",
+      "\\bindelible (?:mark|imprint)\\b",
+      "\\bdeeply (?:rooted|embedded|ingrained|intertwined)\\b",
+      "\\bforms? part of (?:the |a )?(?:wider|broader|larger)\\b",
+      "\\bdistinction is important because\\b",
+      "\\bpart of a (?:broader|wider|larger) (?:movement|trend|shift|effort|pattern|context|story|push)\\b",
+      "\\bsolidif(?:y|ies|ied|ying) (?:its|their|his|her) (?:role|position|status|place|reputation|standing)\\b",
+      "\\b(?:enduring|lasting|indelible) legacy\\b",
+      "\\btransformative (?:power|impact|role|force)\\b",
+      "\\bcontribut(?:es|ed|ing|e) to the (?:broader|wider|rich|ongoing|larger)\\b",
+      "\\bplay(?:s|ed|ing)? (?:a |an )?(?:crucial|pivotal|vital|key|significant|central|critical|instrumental) role\\b",
+      "\\bfocal point\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "State the fact with its number, date or name and stop. If the significance matters to the argument, prove it with a figure, a comparison or a named source instead of announcing it.",
+    "check": "regex",
+    "source": "M:40-100",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "content.shaped-discussions",
+    "category": "content",
+    "name": "Claims that a topic shaped discussions or debates",
+    "description": "Places the subject inside unnamed \"debates\", \"conversations\" or \"public discussions\", often with a rule-of-three list of topics. Page words: has/have shaped conversations/discussions/debate about. Examples: generated debate about, shaped emerging policy discussions, prompted broader reflection, raising philosophical questions about, contributed to wider discussions, remained part of debates.",
+    "patterns": [
+      "\\b(?:has|have|had) (?:\\w+ )?(?:shaped|influenced|informed|fuel(?:l)?ed|sparked|prompted|generated|stimulated|reignited|ignited) (?:\\w+ ){0,3}(?:conversations?|discussions?|debates?|dialogues?|reflection|discourse)\\b",
+      "\\b(?:generat|spark|prompt|fuel|ignit|stimulat)(?:ed|ing|es|e|s)? (?:broader |wider |ongoing |public |renewed |policy |emerging )?(?:debates?|discussions?|conversations?|reflection) (?:about|on|over|regarding|around)\\b",
+      "\\braising (?:\\w+ )?questions about\\b",
+      "\\b(?:remain(?:s|ed)?|became) part of (?:the )?(?:ongoing |wider |broader )?(?:debates?|discussions?|conversations?)\\b",
+      "\\bcontributed to (?:wider|broader) (?:discussions?|debates?)\\b",
+      "\\bprompted broader reflection\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Name who debated what, where and when, with a source. If there is no named debate, cut the sentence.",
+    "check": "regex",
+    "source": "M:102-124",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "content.notability-coverage",
+    "category": "content",
+    "name": "Undue emphasis on media coverage and attribution",
+    "description": "Proves importance by listing where the subject was covered and what kind of outlet it was, instead of saying what the coverage reported. Page words: independent coverage, local/regional/national/[country] media outlets, music/business/tech outlets, trade publications, cited/featured/profiled in. Examples: featured in Vogue, Wired and other media; documented in regional press coverage; has been mentioned in ABC News coverage; extensively documented across major national and regional media networks. Most common in tools from mid-2025 to mid-2026; the coverage is sometimes invented.",
+    "patterns": [
+      "\\bindependent (?:coverage|media coverage|press coverage)\\b",
+      "\\b(?:local|regional|national|international|mainstream|major|prominent|leading|reputable|global) (?:media|news|press) (?:outlets?|coverage|networks?|publications?)\\b",
+      "\\b(?:music|business|tech|technology|trade|industry|fashion) (?:outlets|publications)\\b",
+      "\\b(?:has|have|had) been (?:extensively |widely |prominently )?(?:featured|profiled|covered|documented|spotlighted|mentioned|recognized) (?:in|by|across)\\b",
+      "\\b(?:featured|profiled|spotlighted) in\\b",
+      "\\b(?:and|among) other (?:prominent|major|leading|notable|national|international) (?:media )?(?:outlets|publications)\\b",
+      "\\bregional press coverage\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Use the coverage instead of listing it: say what the source reported, cite it once, and drop the catalogue of outlet names.",
+    "check": "regex",
+    "source": "M:126-153",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "content.identification-by-sources",
+    "category": "content",
+    "name": "Undue emphasis on how primary or tertiary sources identify the subject",
+    "description": "Stilted formula that foregrounds the source rather than the fact: \"[databases/records/filings/profile] identify/list/describe [subject] as\", \"was identified by [source] as\", \"is listed in\", \"their professional profile lists\", \"His personal website identifies him as\", \"His parliamentary biography records that\", \"According to the curriculum vitae submitted for\". Common in text from 2026 on. In investment writing citing filings is required; the tell is the formula, not the citation.",
+    "patterns": [
+      "\\b(?:identif(?:y|ies|ied)|describes?|described|lists?|listed|records?|recorded) (?:him|her|them|it|the company|the firm|the group) as\\b",
+      "\\bwas identified (?:by|in) [^.]{1,80}? as\\b",
+      "\\b(?:profile|record|biography|website|filing|registry|curriculum vitae|listing|database) (?:also )?(?:lists|records|identifies|describes) (?:that |his |her |their |its |him |them )",
+      "\\baccording to (?:the |his |her |their |its )?(?:official |institutional |personal |professional )?(?:curriculum vitae|biography|profile|website|listing|registry entry)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Lead with the fact and put the document in the citation: \"The company spent $X on advertising in 2025 (annual report, p. 54)\", not \"The company's annual report identifies its advertising spend as...\".",
+    "check": "regex",
+    "source": "M:155-179",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "content.online-presence",
+    "category": "content",
+    "name": "Maintains an active social media / digital presence",
+    "description": "Idiosyncratic AI filler about an organisation \"maintaining an active/strong digital/social media presence\", rare on Wikipedia before about 2024. Page words: maintains an active / a strong digital presence, social media presence.",
+    "patterns": [
+      "\\bmaintain(?:s|ed|ing)? (?:a |an )?(?:(?:active|strong|robust|significant|growing|vibrant|notable|consistent|large) )?(?:digital|online|social media|social-media|web|internet) presence\\b"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Give the number that matters (followers, engagement, share of the ad budget spent on digital) or cut it.",
+    "check": "regex",
+    "source": "M:181-203",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "content.superficial-ing-analysis",
+    "category": "content",
+    "name": "Superficial analysis in trailing -ing clauses",
+    "description": "A present-participle clause tacked onto the end of a factual sentence to say what it means: \", highlighting/underscoring/emphasizing ...\", \", ensuring ...\", \", reflecting/symbolizing ...\", \", contributing to ...\", \", cultivating/fostering ...\", \", encompassing ...\", \", enhancing ...\", plus valuable insights, align/resonate with. Often attributes the reading to a named source that never said it. Reinhart et al. (PNAS 2025) measured present participial clauses at 2 to 5 times the human rate in instruction-tuned models.",
+    "patterns": [
+      ",\\s+(?:thereby |thus |further |ultimately )?(?:highlighting|underscoring|emphasi[sz]ing|reflecting|symboli[sz]ing|showcasing|illustrating|demonstrating|signal(?:l)?ing|cementing|reinforcing|solidifying|ensuring|contributing to|fostering|cultivating|encompassing|enhancing|underpinning|embodying|evoking|confirming|paving the way|setting the stage|creating a|offering a|positioning (?:it|them|the))\\b",
+      "\\bvaluable insights?\\b",
+      "\\bresonat(?:e|es|ed|ing) (?:deeply |strongly )?with\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "End the sentence at the fact. If the implication matters, give it its own sentence with the reason and the evidence: \"Sales rose 20%. Price did it, not volume.\"",
+    "check": "regex",
+    "source": "M:205-257",
+    "nomad_per_10k_words": 0.09
+  },
+  {
+    "id": "content.vague-connection",
+    "category": "content",
+    "name": "Vague expression of connection or association",
+    "description": "Says two things are \"connected to\", \"associated with\" or \"in connection with\" each other instead of stating the relationship (was CEO of, taught at). Page words: in connection with/to, connected with/to, in association with, associated with; often \"particularly/widely associated\", sometimes stacked. Copula-avoidance variants: ventured into politics as a candidate, began his career as. In statistics \"associated with\" is legitimate when a measured correlation follows.",
+    "patterns": [
+      "\\bin (?:connection|association) (?:with|to)\\b",
+      "\\b(?:particularly|widely|closely|principally|primarily|strongly|chiefly|mainly) associated with\\b",
+      "\\b(?:became|has been|remains) (?:closely |widely |also )?(?:associated|connected) (?:with|to)\\b",
+      "\\bventured into\\b",
+      "\\bbegan (?:his|her|their|its) career as\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Say the actual relationship: \"was CEO of\", \"owns 12% of\", \"supplies\", \"competes with\". Keep \"associated with\" only for a measured correlation, and give the number.",
+    "check": "regex",
+    "source": "M:259-302",
+    "nomad_per_10k_words": 0.54
+  },
+  {
+    "id": "content.vague-attribution",
+    "category": "content",
+    "name": "Vague attributions and overgeneralised opinions (weasel wording)",
+    "description": "Attributes claims to unnamed authorities, inflates one or two sources into \"several\" or \"scholars\", or implies a list is non-exhaustive when it is not. Page words: Industry reports, Observers have cited, Experts argue, Some critics argue, several sources/publications (when few are cited), such as (before an exhaustive list). Examples: of interest to researchers and conservationists; according to Indian sources; described in scholarship; modern researchers treat; Toy industry publications such as.",
+    "patterns": [
+      "\\bindustry (?:reports|observers|experts|insiders|watchers)\\b",
+      "\\bobservers (?:have )?(?:cited|noted|argued|said|pointed out|suggested|described)\\b",
+      "\\b(?:some|many|several|most|other) (?:experts|critics|analysts|observers|commentators|scholars|researchers|economists) (?:argue|have argued|note|have noted|suggest|believe|contend|point out|warn|agree)\\b",
+      "\\bexperts (?:argue|agree|say|believe|suggest|warn)\\b",
+      "\\bseveral (?:sources|publications|outlets)\\b",
+      "\\b(?:described|treated|regarded|characteri[sz]ed) in (?:scholarship|the literature)\\b",
+      "\\bmodern (?:researchers|scholars|historians) (?:treat|view|regard|see|consider|describe)\\b",
+      "\\bwidely (?:believed|regarded|considered|acknowledged|recognized|interpreted)\\b",
+      "\\bstudies (?:show|suggest|have shown)\\b",
+      "\\bmany believe\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Name the source and the date, or cut the claim. If one analyst said it, write \"one analyst (Bernstein, March 2026)\", not \"analysts\".",
+    "check": "regex",
+    "source": "M:304-331",
+    "nomad_per_10k_words": 0.09
+  },
+  {
+    "id": "content.challenges-outlook-formula",
+    "category": "content",
+    "name": "Outline-like conclusion about challenges and future prospects",
+    "description": "Rigid closing formula: \"Despite its [positive words], [subject] faces several challenges...\" then a vaguely upbeat assessment or speculation about initiatives, often under headings like \"Challenges and Future Directions\" or \"Future Outlook\". Page words: Despite its... faces several challenges..., Despite these challenges, Challenges and Legacy, Future Outlook. The sign is the formula, not any mention of challenges.",
+    "patterns": [
+      "\\bdespite (?:its|their|these|this|the|such|his|her) [^.;]{1,80}?,? (?:\\w+ ){0,4}(?:faces?|faced|facing|encounters?|confronts?) (?:several |numerous |many |significant |a number of |new |various |ongoing |considerable )?(?:challenges|hurdles|obstacles)\\b",
+      "\\bdespite (?:these|those|such|the|its|their|ongoing) (?:challenges|obstacles|setbacks|hurdles|difficulties)\\b",
+      "\\b(?:faces?|facing|faced|presents?|presented|poses?) (?:several|numerous|many|significant|new|a number of|a range of|various|considerable) (?:challenges|hurdles|obstacles)\\b",
+      "\\b(?:challenges and (?:legacy|opportunities|future (?:directions|prospects|outlook))|future (?:outlook|directions))\\b",
+      "\\bcontinues? to (?:thrive|flourish)\\b",
+      "\\bin response to these challenges\\b",
+      "\\bthe future of [^.]{1,60}? lies in\\b",
+      "\\b(?:the )?(?:outlook|future) (?:remains|looks|appears) (?:bright|promising)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Name the specific risk, its size, and what management or the partners will do about it. Close on what you will watch and the number that would change your mind, not on reassurance.",
+    "check": "regex",
+    "source": "M:333-381",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "content.x-and-y-headings",
+    "category": "content",
+    "name": "\"Awards and recognition\" and other \"X and Y\" section headings",
+    "description": "Section headings in the form \"X and Y\" are common in AI articles; \"Awards and recognition\" (or just \"Recognition\") is nearly ubiquitous, even compared with human promotional articles. Ties to legacy puffery and vague coverage claims.",
+    "patterns": [
+      "\\b(?:awards and (?:recognition|honou?rs|accolades)|recognition and awards|legacy and impact|impact and legacy|reception and legacy|challenges and opportunities)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Use plain headings that say what the section shows (\"What the ad push costs\"). Mention an award only if it changes the analysis.",
+    "check": "regex",
+    "source": "M:383-387",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "language.ai-vocabulary-hard",
+    "category": "language",
+    "name": "AI vocabulary, never-use tier",
+    "description": "Words from the page's AI-vocabulary list (each backed there by at least one study) that are close to absent from good human investment prose: delve, tapestry (abstract), \"a testament\", vibrant, intricate/intricacies, meticulous(ly), showcase, boasts (meaning \"has\"), plus commendable and realm from the peer-review and PubMed studies. Calibration on the Nomad letters (2001-2014, about 111,000 words of human investment prose): one hit in total (\"its intricacies\"). Nomad twice writes \"is testament to\", so only the article form \"a testament\" is scanned; \"showcase\" as a plain noun (a showcase store) is not scanned.",
+    "patterns": [
+      "\\bdelv(?:e|es|ed|ing)\\b",
+      "\\btapestr(?:y|ies)\\b",
+      "\\b(?:a|an) (?:true |real |lasting |enduring |powerful |living |clear |fitting )?testament\\b",
+      "\\bvibrant(?:ly)?\\b",
+      "\\bintricac(?:y|ies)\\b",
+      "\\bintricate(?:ly)?\\b",
+      "\\bmeticulous(?:ly|ness)?\\b",
+      "\\bshowcas(?:es|ed|ing)\\b",
+      "\\bto showcase\\b",
+      "\\bboast(?:s|ed|ing)? (?:a|an|the|over|more than|some|nearly|approximately|around|roughly|\\d)",
+      "\\bcommendabl[ey]\\b",
+      "\\brealms?\\b"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Plain word or, better, the fact: look at (delve), mix (tapestry), shows (testament, showcase), has (boasts), detailed or complicated (intricate), careful (meticulous), area (realm), lively or growing with a number (vibrant).",
+    "check": "regex",
+    "source": "M:392-444; X:Juzek&Ward2025; X:Kobak2025; X:Liang2024",
+    "nomad_per_10k_words": 0.09
+  },
+  {
+    "id": "language.ai-vocabulary-soft",
+    "category": "language",
+    "name": "AI vocabulary, watch-the-density tier",
+    "description": "The rest of the page's list: Additionally (sentence start), align with, bolstered, crucial, deep dive, emphasizing, enduring, enhance, fostering, garner, highlight (verb), interplay, key, landscape (abstract), pivotal, robust, underscore (verb), valuable. One or two are coincidence; many in one edit is \"one of the strongest tells\". The page warns to read literally: synonyms are not implied, and context matters (underscore as a mark). Investment prose uses several legitimately (competitive landscape, robust balance sheet, enduring advantage, aligned with shareholders), which is why they are soft.",
+    "patterns": [
+      "(?:^|[.!?][\"')\\u201D\\u2019]?\\s+|\\n\\s*)additionally,",
+      "\\balign(?:s|ing)? (?:closely |well |directly |perfectly )?with\\b",
+      "\\bbolster(?:s|ed|ing)?\\b",
+      "\\bcrucial(?:ly)?\\b",
+      "\\bdeep[- ]dives?\\b",
+      "\\bemphasi[sz]ing\\b",
+      "\\benduring\\b",
+      "\\benhanc(?:e|es|ed|ing|ement|ements)\\b",
+      "\\bfoster(?:s|ed|ing)?\\b",
+      "\\bgarner(?:s|ed|ing)?\\b",
+      "\\bhighlight(?:s|ed|ing)? (?:the|its|their|his|her|how|that|a|an)\\b",
+      "\\binterplay\\b",
+      "\\bkey (?:role|insights?|takeaways?|factors?|drivers?|turning point|highlights)\\b",
+      "\\b(?:ever-evolving |evolving |shifting |changing |broader |digital |regulatory |media )landscape\\b",
+      "\\bpivotal\\b",
+      "\\brobust(?:ly)?\\b",
+      "\\bunderscor(?:e|es|ed|ing)\\b",
+      "\\bvaluable\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Fine once in a long paper. Two or more in a paragraph reads machine-made: use the plain word or, better, the number (crucial: say what breaks without it; robust: name the test it passed; landscape: name the market and its players).",
+    "check": "regex",
+    "source": "M:392-409",
+    "nomad_per_10k_words": 2.78
+  },
+  {
+    "id": "language.ai-vocabulary-2026",
+    "category": "language",
+    "name": "AI vocabulary, mid-2026 GPT-6 era list",
+    "description": "Era list the page gives for mid-2026 on: challenge, clearer, dependable, echoed, foster, leverage, matters, multifaceted, practical, prioritize, quietly, steady, universally, with more full stops and commas and sentences held to roughly 8 to 20 words. The page tags its source \"Unreliable source?\", so treat as weak. \"challenge\" and \"practical\" are too common to scan and are left out of the patterns. \"matters because\" is scanned in the hard Graphite GPT-6 entry and \"matters more than\" in the Claude entry, so this entry only scans \"why this matters\".",
+    "patterns": [
+      "\\b(?:clearer|dependable|echoed|multifaceted|universally)\\b",
+      "\\bprioriti[sz](?:e|es|ed|ing)\\b",
+      "\\bquietly\\b",
+      "\\bsteady\\b",
+      "\\bleverag(?:es|ing)\\b",
+      "\\b(?:to|can|could|will|should|would|we|they|it) leverage (?:its|their|the|our|this|that|these|existing)\\b",
+      "\\bwhy (?:this|it|that) matters\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Same rule as other AI vocabulary. In investment prose watch \"quietly\" (quietly compounding) and \"steady\": replace with the number that shows it.",
+    "check": "regex",
+    "source": "M:404",
+    "nomad_per_10k_words": 0.72
+  },
+  {
+    "id": "language.grok-vocabulary",
+    "category": "language",
+    "name": "Grok-style pseudo-scientific vocabulary",
+    "description": "Grok overuses \"scientific\" words such as causal, empirical and correlate, and still overuses underscore in 2026. In quantitative research these are legitimate; the tell is using them as decoration without data.",
+    "patterns": [
+      "\\b(?:causal(?:ly)?|empirical(?:ly)?|correlat(?:e|es|ed|ing))\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Use them only next to the data, test or number they describe.",
+    "check": "regex",
+    "source": "M:406",
+    "nomad_per_10k_words": 0.63
+  },
+  {
+    "id": "language.copula-avoidance",
+    "category": "language",
+    "name": "Avoiding plain \"is\", \"are\" and \"has\"",
+    "description": "Replaces is/are/has with serves as, stands as, marks, functions as, operates as, represents, boasts, features, maintains, offers, holds the distinction of being, refers to. One study found over 10% fewer is/are in 2023 academic writing; AI copyedits \"improve\" text this way. Newer output stretches it: \"ventured into politics as a candidate\" for \"was a candidate\". \"boasts\" is scanned in the hard vocabulary entry.",
+    "patterns": [
+      "\\b(?:serves?|served|serving|stands?|stood|functions?|functioned|operates?|operated|acts?|acted) as (?:a|an|the)\\b",
+      "\\bholds? the distinction of\\b",
+      "\\bfeatures (?:a|an|over|more than|\\d)",
+      "\\brefers to (?:the|a|an)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Write is, are or has: \"The gallery is the exhibition space\", \"The company has 40 ships\".",
+    "check": "regex",
+    "source": "M:446-464",
+    "nomad_per_10k_words": 0.45
+  },
+  {
+    "id": "language.negative-parallelism-not-just",
+    "category": "language",
+    "name": "Negative parallelism: \"not just X, but also Y\"",
+    "description": "Contrast that corrects a misconception nobody voiced: \"Not only ... but ...\", \"It is not just ..., it's ...\", \"doesn't just X; it Y\", and across sentences (\"He hailed from ... Eugenio's life, however, took a path\"). Common in human listicles but stereotypically AI. Nomad uses \"not only\" 4 times and \"not just\" 9 times in about 111,000 words, so density matters, not a single use.",
+    "patterns": [
+      "\\bnot only\\b[^.!?;]{1,140}?\\bbut(?: also)?\\b",
+      "\\bnot just\\b[^.!?]{1,120}?\\b(?:but|it['\\u2019]s|it is|they['\\u2019]re|they are)\\b",
+      "\\b(?:isn['\\u2019]t|is not|wasn['\\u2019]t|was not|aren['\\u2019]t|are not|doesn['\\u2019]t|does not|don['\\u2019]t|do not) (?:just|merely) (?:about )?\\w+"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Make the positive claim once (\"The film adapts the legend to modern China\"). Use a contrast only when a reader really holds the first belief, and name who holds it.",
+    "check": "regex",
+    "source": "M:466-508",
+    "nomad_per_10k_words": 0.9
+  },
+  {
+    "id": "language.negative-parallelism-not-x-but-y",
+    "category": "language",
+    "name": "Negative parallelism: \"not X, but Y\" / \"it's not X, it's Y\"",
+    "description": "States the subject lacks the first quality entirely: \"It's not ..., it's ...\", \"is not a mirror but a portal\", \"This isn't WP:NBIO, it's WP:1EVENT\", \"The question isn't X, it's Y\".",
+    "patterns": [
+      "\\b(?:isn['\\u2019]t|is not|wasn['\\u2019]t|was not|aren['\\u2019]t|are not)\\b[^.!?;]{1,60}?[,;:\\u2014\\u2013-]\\s*(?:it['\\u2019]s|it is|it was|they['\\u2019]re|they are|this is|that['\\u2019]s)\\b",
+      "\\b(?:is|are|was|were) not (?:a |an |the )?[\\w-]+(?: [\\w-]+){0,4},? but (?:a |an |the )[\\w-]+",
+      "\\b(?:it|this|that)(?:['\\u2019]s| is) not [^.!?]{1,60}[.!?]\\s+(?:it|this|that)(?:['\\u2019]s| is)\\b",
+      "\\bthe (?:real )?(?:question|problem|issue|point|story) (?:isn['\\u2019]t|is not|was not|wasn['\\u2019]t)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Say what it is, with the evidence. Drop the straw man.",
+    "check": "regex",
+    "source": "M:510-534",
+    "nomad_per_10k_words": 0.72
+  },
+  {
+    "id": "language.negative-listing",
+    "category": "language",
+    "name": "Negative listing: \"Not X, not Y, just Z\" / \"no X, no Y, just Z\"",
+    "description": "Staccato run of negations before a reveal: \"Not a career, not a body of work, not sustained relevance, just an algorithmic moment\"; \"no ..., no ..., just ...\". Zero hits in the Nomad letters.",
+    "patterns": [
+      "\\bnot (?:a |an |the )?[\\w-]+(?: [\\w-]+){0,3}[,.;] not (?:a |an |the )?[\\w-]+(?: [\\w-]+){0,3}[,.;]",
+      "\\bno [\\w-]+(?: [\\w-]+){0,2}, no [\\w-]+(?: [\\w-]+){0,2},? (?:just|only)\\b"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "One plain sentence with the reason: \"He is known for one viral incident and no body of work.\"",
+    "check": "regex",
+    "source": "M:511,527; H:179-182",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "language.y-rather-than-x",
+    "category": "language",
+    "name": "Reversed parallelism: \"Y rather than X\", \"instead, it is\"",
+    "description": "The reversed form, particularly common in recent output: \"prioritizing X rather than ideological purity\", \"Rather than introducing a new decompiler, REA acts as...\". \"rather than\" alone is ordinary English (41 uses in the Nomad letters), so only the framing forms are scanned. \"rather than merely\", \"rather than simply\" and \"rather than relying\" are scanned in the Graphite entries, so they are not repeated here.",
+    "patterns": [
+      "\\brather than (?:solely|a replacement|introducing|being)\\b",
+      "(?:^|[.!?][\"')\\u201D\\u2019]?\\s+|\\n\\s*)instead,? (?:it|they|this) (?:is|are|acts|serves|functions)\\b",
+      "\\bless (?:like )?(?:a |an )?[\\w-]+(?: [\\w-]+)? and more (?:like )?(?:a |an )[\\w-]+"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Say what it is. Keep \"rather than\" for a real choice someone made, with the reason.",
+    "check": "regex",
+    "source": "M:536-548",
+    "nomad_per_10k_words": 0.09
+  },
+  {
+    "id": "language.list-title-as-proper-noun",
+    "category": "language",
+    "name": "Lead treats a list or broad title as a proper noun",
+    "description": "Encyclopedia-specific: first sentence defines the article title as if it were an entity (\"X refers to\", \"X editions is the chronological list of\", \"The List of songs about Mexico is a curated compilation\").",
+    "patterns": [
+      "\\b(?:refers to the|is (?:a|the) (?:curated |chronological )?(?:list|compilation) of)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": false,
+    "fix": "Start with the subject itself.",
+    "check": "regex",
+    "source": "M:550-574",
+    "nomad_per_10k_words": 0.18
+  },
+  {
+    "id": "language.rule-of-three",
+    "category": "language",
+    "name": "Rule of three",
+    "description": "Reflexive triads, from \"adjective, adjective, adjective\" to \"short phrase, short phrase, and short phrase\", used to make superficial analysis look thorough. Stronger where nobody would bother with flourish. The pattern catches one-word triads only (phrase triads need a parser) and, because the scanner runs case-insensitive, it also catches proper-noun lists (Visa, Mastercard and Amex), which are fine. Human baseline: about 10 hits per 10,000 words in the Nomad letters, so do not add it to a density score; compare a draft's rate with that baseline instead.",
+    "patterns": [
+      "\\b[a-z][\\w-]*, [a-z][\\w-]*,? and [a-z][\\w-]*(?=[.,;:!?)]| (?:of|in|for|to|that|across|through|with)\\b)"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Keep the items that are true and needed. Two or four are fine. Never pad to three for rhythm.",
+    "check": "heuristic",
+    "source": "M:576-597",
+    "nomad_per_10k_words": 10.23
+  },
+  {
+    "id": "language.stiff-synonyms",
+    "category": "language",
+    "name": "Stiff or euphemistic synonyms for plain verbs",
+    "description": "Inverse of the page's \"Signs of human writing\": humans write wrote, moved, used, tried, died where AI text prefers authored, relocated, utilized, attempted, passed away. \"attempt\" is left out because the Nomad letters use it 27 times, and the noun \"utilisation/utilization\" is left out because capacity utilisation is a term of art in shipping and industrial research. With the noun excluded the Nomad letters have no hits; it stays soft because the page lists these as weak syntax signals.",
+    "patterns": [
+      "\\butili[sz](?:e|es|ed|ing)\\b",
+      "\\brelocat(?:e|es|ed|ing)\\b",
+      "\\bauthored\\b",
+      "\\bpassed away\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Use the plain verb: use, move, write, die.",
+    "check": "regex",
+    "source": "M:1315-1325",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "language.missing-human-syntax",
+    "category": "language",
+    "name": "Missing plain human syntax (inverse signal)",
+    "description": "The page lists constructions that are more common in human than in AI text: simple \"there is a\" / \"it has a\"; plain verbs; superlatives and definite claims (\"one of the best\", \"is the only\", \"was the first\"); qualifiers and intensifiers (\"very\", \"perhaps\", \"tends to\"); isolated wordy constructions (\"as a result of\", \"in order to\", \"all of the\", \"a part of\", \"the fact that\"). Their absence over a long text is a weak AI signal. Nomad baseline per 10,000 words: \"there is a\" 2.8, \"very\" 13.2, \"perhaps\" 8.8, \"tends to\" 1.5, \"in order to\" 1.6, \"the fact that\" 0.6. Heuristic: compare a draft's rates with these; a 2,000-word letter with no \"perhaps\", \"very\" or \"there is\" reads machine-made.",
+    "patterns": [],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Write the way the partners talk: say \"there is\", use \"perhaps\" where you are unsure, make definite claims where you are sure (\"the only bank that...\").",
+    "check": "heuristic",
+    "source": "M:1303-1325",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "style.title-case-headings",
+    "category": "style",
+    "name": "Title case in headings",
+    "description": "Chatbots strongly tend to capitalise every main word of a heading. Heuristic (needs case-sensitive code, so no pattern): flag a heading of three or more words where every word of four or more letters starts with a capital and it is not a proper name.",
+    "patterns": [],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Sentence case: \"What the ad push costs\".",
+    "check": "heuristic",
+    "source": "M:602; S:5-16",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "style.boldface-overuse",
+    "category": "style",
+    "name": "Overuse of boldface",
+    "description": "Mechanical bolding of phrases, often every instance of a key term in a \"key takeaways\" style inherited from readmes, slide decks and sales pitches; sometimes attempted with Markdown asterisks. Score density: more than about one bold span per 300 words of prose, or bold in the middle of sentences.",
+    "patterns": [
+      "\\*\\*[^*\\n]{1,120}\\*\\*",
+      "'''[^'\\n]{1,120}'''",
+      "<(?:b|strong)\\b[^>]*>[^<]{1,120}</(?:b|strong)>"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "No bold inside running prose. Let sentence order carry the emphasis.",
+    "check": "regex",
+    "source": "M:603; S:18-54; K:22-33",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "style.inline-header-list-bold",
+    "category": "style",
+    "name": "Bold-labelled inline-header lists",
+    "description": "List items that open with a bold label and a colon (\"- **Route Details**: ...\"), sometimes with bullet characters (\u2022, -, en dash), emoji or bare numbers instead of real list markup, or with no punctuation between label and text. None in the Nomad letters.",
+    "patterns": [
+      "(?:^|\\n)[ \\t]*(?:[-*+\\u2022\\u2013]|\\d{1,2}[.)])?[ \\t]*\\*\\*[^*\\n]{2,60}(?::\\*\\*|\\*\\*[ \\t]*:)",
+      "(?:^|\\n)[ \\t]*(?:[-*+\\u2022\\u2013]|\\d{1,2}[.)])?[ \\t]*'''[^'\\n]{2,60}(?::'''|'''[ \\t]*:)",
+      "(?:^|\\n)[ \\t]*(?:[-*+\\u2022\\u2013]|\\d{1,2}[.)])?[ \\t]*<(?:b|strong)>[^<\\n]{2,60}(?::</(?:b|strong)>|</(?:b|strong)>[ \\t]*:)"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Write the point as a sentence or a short paragraph. If a list is needed, plain items without bold labels.",
+    "check": "regex",
+    "source": "M:604; S:56-148",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "style.inline-header-list-plain",
+    "category": "style",
+    "name": "Plain \"Label: text\" list items",
+    "description": "The same vertical-list habit without bold: a bullet or number, a short label, a colon, then text. Fine for a real glossary; suspicious when it replaces argument.",
+    "patterns": [
+      "(?:^|\\n)[ \\t]*(?:[-*+\\u2022\\u2013]|\\d{1,2}[.)])[ \\t]+[^:\\n*]{2,50}:[ \\t]+\\S"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Turn three thin bullets into one paragraph that says how the points connect.",
+    "check": "regex",
+    "source": "S:56-106",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "style.heading-structure-errors",
+    "category": "style",
+    "name": "Heading errors (title heading, skipped levels, level-1 overuse, empty parent headings)",
+    "description": "Wiki-specific: a level-1 heading repeating the article title, starting at level 3, many level-1 headings (Markdown translated to wikitext), headings that only contain other headings. The paper analogue is over-structure: headings over one-paragraph sections.",
+    "patterns": [
+      "(?:^|\\n)=[^=\\n]+=[ \\t]*(?=\\n|$)"
+    ],
+    "severity": "soft",
+    "applies_to_papers": false,
+    "fix": "In papers: fewer, informative headings; no heading over a section shorter than two paragraphs.",
+    "check": "heuristic",
+    "source": "M:605; S:150-205",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "style.emoji",
+    "category": "style",
+    "name": "Emoji as formatting",
+    "description": "Emoji placed before headings or list items (rocket, sparkles, check marks, pointing hands). Rarer now but still seen, mostly in comments and summaries.",
+    "patterns": [
+      "(?:\\uD83C[\\uDF00-\\uDFFF]|\\uD83D[\\uDC00-\\uDE4F\\uDE80-\\uDEFF]|\\uD83E[\\uDD00-\\uDDFF]|[\\u2600-\\u26FF\\u2705\\u2714\\u2716\\u274C\\u2728\\u2757\\u2764\\u27A1\\u2B50])"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "No emoji in papers.",
+    "check": "regex",
+    "source": "M:606; S:207-276",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "style.small-tables",
+    "category": "style",
+    "name": "Small tables that should be prose",
+    "description": "Small, minimally formatted tables (two to four rows, \"Metric | Figure\") that a sentence or infobox would carry; sometimes Markdown table syntax inside wikitables. Heuristic: flag tables with fewer than four data rows or only one numeric column.",
+    "patterns": [],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Write the sentence (\"A is cheaper; B is faster\"). Keep tables for real series with units and a source line.",
+    "check": "heuristic",
+    "source": "S:278-344",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "style.curly-straight-quote-mix",
+    "category": "style",
+    "name": "Curly quotes and apostrophes, especially mixed with straight ones",
+    "description": "ChatGPT (from about mid-2025) and DeepSeek use curly quotes and apostrophes, sometimes inconsistently in one response. Weak alone: Word, macOS and iOS smart quotes, CMOS and professional typesetting all produce them, and Gemini and Claude usually do not. The patterns only fire on a mix of curly and straight marks in the same paragraph.",
+    "patterns": [
+      "[\\u201C\\u201D][^\\u201C\\u201D\"\\n]{0,400}\"|\"[^\\u201C\\u201D\"\\n]{0,400}[\\u201C\\u201D]",
+      "[a-z]\\u2019[a-z][^\\n]{0,400}?[a-z]'[a-z]|[a-z]'[a-z][^\\n]{0,400}?[a-z]\\u2019[a-z]"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Pick one quote style for the whole paper and let the typesetter apply it.",
+    "check": "regex",
+    "source": "M:607; S:346-351",
+    "nomad_per_10k_words": 1.53
+  },
+  {
+    "id": "communication.chatbot-residue",
+    "category": "communication",
+    "name": "Collaborative communication left in the text",
+    "description": "Text meant for the chatbot user, pasted as content: a Wikipedia-style article, I hope this helps, Of course!, Certainly!, You're absolutely right!, Would you like..., is there anything else, let me know, more detailed breakdown, here is a..., [check/verify/confirm] ... before [publishing/submitting]; also \"In this section, we will discuss\", \"Delete this section before submission\", hidden <!-- --> notes to the user. G15 treats this class as unambiguous. A \"Nomad-style letter\" announcement is the same failure in our setting.",
+    "patterns": [
+      "\\bI hope (?:this|that|it) helps\\b",
+      "\\b(?:certainly|of course|absolutely|great question|sure thing)!",
+      "\\byou(?:['\\u2019]re| are) (?:absolutely|completely|totally|exactly) right\\b",
+      "\\bwould you like me to\\b",
+      "\\bis there anything else\\b",
+      "\\blet me know (?:if|whether|what|how|when)\\b",
+      "\\bmore detailed breakdown\\b",
+      "\\bhere(?:['\\u2019]s| is) (?:a|an|your|the) (?:polished|revised|updated|refined|improved|rewritten|shorter|longer|cleaner|tightened|final|suggested|sample|complete|detailed|wikipedia-style|draft) (?:\\w+ )?(?:version|draft|rewrite|summary|outline|article|letter|post|text|report|breakdown|overview|template)\\b",
+      "\\b(?:check|verify|confirm|double-check)\\b[^.!?]{0,80}\\bbefore (?:publishing|publication|submitting|submission|sending|posting|you (?:publish|submit|send|post))\\b",
+      "\\bfeel free to (?:ask|let me know)\\b",
+      "\\bif you(?:['\\u2019]d| would) like,? I (?:can|could)\\b",
+      "\\bI can (?:also )?(?:help you|guide you|draft|create|generate|turn this|format)\\b",
+      "\\bdelete this (?:section|note|line|paragraph) before\\b",
+      "\\b(?:a |an )?(?:wikipedia|nomad|buffett|berkshire)-style (?:article|draft|biography|letter|report|memo)\\b"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Cut every sentence that speaks to the person who asked for the text. A paper speaks to its reader.",
+    "check": "regex",
+    "source": "M:609-707; G:4; K:17; B:7-14",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "communication.signposting",
+    "category": "communication",
+    "name": "Signposting what the text will discuss",
+    "description": "The page quotes \"In this section, we will discuss the background information related to...\" as collaborative communication. Human letters do this too: the Nomad letters write \"In this letter we will discuss how we think about mistakes\" once, which is why this is soft and kept apart from the hard chatbot-residue entry.",
+    "patterns": [
+      "\\bin this (?:section|article|report|paper|letter|note|memo),? (?:we|I) (?:will|shall|would like to) (?:discuss|explore|examine|look at|delve|cover|outline|provide)\\b",
+      "\\bthis (?:section|report|paper|letter|note|memo) (?:will )?(?:explores?|examines?|delves?|aims? to|seeks? to|provides? an overview)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Start with the first finding. A reader sees what the letter covers from the headings.",
+    "check": "regex",
+    "source": "M:618",
+    "nomad_per_10k_words": 0.09
+  },
+  {
+    "id": "communication.corrective-framing-2026",
+    "category": "communication",
+    "name": "Corrective framings and usage disclaimers (mid-2026 on)",
+    "description": "Newest hedging style (about July 2026, GPT-5.6 on): telling the reader how to treat a source or claim. Three patterns: \"[claim] should be treated/presented as ... rather than ...\"; \"the available information does not (by itself) establish ...\"; \"should not be confused with\" (least reliable). Almost unheard of before mid-2026. Graphite (Sept 2026) puts GPT-6 corrective framing at 12x human. In research some of these moves are honest reasoning; the tell is the reflex.",
+    "patterns": [
+      "\\bshould (?:not )?be (?:treated|read|understood|seen|viewed|interpreted|presented|regarded|taken) as\\b",
+      "\\b(?:does|do|did) not (?:by itself |on its own |alone |in itself )?(?:establish|prove|demonstrate|confirm|imply)\\b",
+      "\\bshould be distinguished from\\b",
+      "\\bshould not be confused with\\b",
+      "\\brather than (?:as )?(?:a |an )?(?:definitive|verified|validated|established|confirmed|proven|conclusive|settled)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Make the claim at the strength the evidence allows and say once what is unknown: \"The filing gives no split by campaign, so we estimate it from...\" Do not lecture the reader on how to read a source.",
+    "check": "regex",
+    "source": "M:709-741; X:Graphite2026",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "communication.source-gap-disclaimer-hard",
+    "category": "communication",
+    "name": "Source-availability disclaimers in chatbot form (2024-2025)",
+    "description": "Formulaic notes that information was not found \"in the provided sources / search results\", then speculation about what it \"likely\" is. Examples: \"is limited in the provided search results, the mountain likely supports\"; \"not extensively documented in readily available sources\"; \"I've inferred common motifs\". Only the forms that point at a chat context (provided sources, search results) are hard; the human-sounding forms are in the soft entry.",
+    "patterns": [
+      "\\b(?:in|from|within) the provided (?:sources|search results|documents|information|text|materials|context|files|data)\\b",
+      "\\b(?:in|from) the (?:available |provided )?search results\\b",
+      "\\bin readily available sources\\b",
+      "\\bI(?:['\\u2019]ve| have) inferred\\b"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Find the figure or say plainly that it is not published and what you used instead, with its source. Never speculate about what the missing fact \"likely\" is.",
+    "check": "regex",
+    "source": "M:743-768; H:455-458",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "communication.source-gap-disclaimer-soft",
+    "category": "communication",
+    "name": "Source-availability hedges (soft forms)",
+    "description": "Weaker forms of the same habit that humans also write: While specific details are limited/scarce, based on available information, my analysis is based on, not widely documented/available/disclosed, maintains a low profile, keeps personal details private. Research notes legitimately say data are limited; the tell is the formula plus a guess about what the missing fact \"likely\" is.",
+    "patterns": [
+      "\\b(?:while|although|though) (?:specific |detailed |precise |exact )?(?:details|information|data|figures|specifics) (?:about|on|regarding|of) [^,.;]{1,80}?(?:are|is|remain) (?:limited|scarce|sparse|not (?:widely |readily |publicly |extensively )?(?:available|documented|disclosed))\\b",
+      "\\b(?:in|from) the available (?:sources|information|documents|materials)\\b",
+      "\\bmy analysis is based on\\b",
+      "\\bbased on (?:the )?available information\\b",
+      "\\bnot (?:widely|extensively|readily|well) (?:documented|available|transcribed|reported)\\b",
+      "\\b(?:maintains|keeps) a low profile\\b",
+      "\\bkeeps? (?:his|her|their) personal (?:life|details|information) private\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Say exactly what is not disclosed and by whom (\"The company does not split marketing spend by campaign in its annual report\").",
+    "check": "regex",
+    "source": "M:743-768",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "communication.didactic-disclaimer",
+    "category": "communication",
+    "name": "Didactic \"it is important to note\" disclaimers (2023-2024)",
+    "description": "Older models (about 2023) lectured an imagined reader: \"it's important to note/remember\", \"It is crucial to differentiate ... to prevent confusion\", safety advice, jurisdiction caveats. Calibration: \"It is important to note\" appears once in about 111,000 Nomad words (an accounting aside), so it is near-absent in good human letters and is kept hard as a house ban. \"To avoid confusion\" also appears once in Nomad and is in the soft entry.",
+    "patterns": [
+      "\\b(?:it is|it['\\u2019]s) (?:important|crucial|essential|vital|critical) (?:to note|to remember|to consider|to recogni[sz]e|to differentiate|to keep in mind|to emphasi[sz]e)\\b",
+      "\\balways (?:check|consult|verify)\\b[^.]{0,60}\\bbefore\\b"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Cut the throat-clearing and state the point: not \"It is important to note that fees vary\", but \"Fees vary: 1.2% in X, 0.8% in Y.\"",
+    "check": "regex",
+    "source": "M:770-780",
+    "nomad_per_10k_words": 0.09
+  },
+  {
+    "id": "communication.didactic-soft",
+    "category": "communication",
+    "name": "Confusion-prevention asides",
+    "description": "The page's didactic examples include \"to prevent confusion\". Humans write \"to avoid confusion\" too (once in the Nomad letters), so only density counts.",
+    "patterns": [
+      "\\bto (?:prevent|avoid) (?:any )?confusion\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Define the term once where it first appears and move on.",
+    "check": "regex",
+    "source": "M:770-780",
+    "nomad_per_10k_words": 0.09
+  },
+  {
+    "id": "communication.placeholders",
+    "category": "communication",
+    "name": "Unfilled templates and placeholders",
+    "description": "Mad-libs blanks the user forgot to fill: [Describe the specific section...], [Your Name], [Article Title 1], (Add your channel URL here), (If available), Evidence to be supplied: [...], infobox comments like <!-- Add if available with citation -->, date placeholders like 2025-XX-XX, URL placeholders like INSERT_SOURCE_URL_30, PASTE_SPOTIFY_TRACK_URL_HERE, SOURCE_PUBLISHER, and subpages of example.com (example.com/source1). G15 counts unfilled placeholders as unambiguous. Human article-creation templates also contain placeholders, so check the origin on Wikipedia; in a finished paper any placeholder is a failure.",
+    "patterns": [
+      "\\[(?:your|insert|add|name of|link to|brief|describe|list of|specific|interesting|award|another|join|first name|last name|full name|social|fun|company name|date|year|founder|enter|client|recipient|article title|number|amount|statistic|placeholder|tbd|todo|tk|x+)\\b[^\\]\\n]{0,100}\\]",
+      "\\[(?:source|citation|ref|link|url)s?(?: needed| here| tbd| to come)?\\]",
+      "\\[(?:figure|chart|table|image|quote)s? (?:here|tbd|to come)\\]",
+      "\\((?:add|insert|paste|enter|include) [^)\\n]{0,60}?\\bhere\\)",
+      "\\((?:add|insert|paste|enter|include) your\\b[^)\\n]{0,60}\\)",
+      "\\(if available\\)",
+      "\\b(?:INSERT|PASTE|YOUR)_[A-Z0-9_]{2,}\\b",
+      "\\bSOURCE_(?:PUBLISHER|URL|TITLE)\\b",
+      "\\b(?:19|20)\\d\\d-(?:xx|\\d\\d)-xx\\b",
+      "\\bexample\\.(?:com|org)/[\\w/-]+",
+      "\\bx{2,}(?:[.,]x+)?\\s?%",
+      "<!--\\s*(?:add|insert|fill)\\b[^>]{0,80}-->",
+      "\\blorem ipsum\\b",
+      "\\b(?:TODO|TBD|FIXME)\\b"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Fill it in from a source, or turn it into a question for the partners. Never ship a bracket.",
+    "check": "regex",
+    "source": "M:782-929; G:4; H:449-451",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "markup.markdown-leakage",
+    "category": "markup",
+    "name": "Markdown syntax in the final text",
+    "description": "Chatbots default to Markdown: ## headings, [text](url) links, --- or *** breaks, **bold**, ``` code fences. On Wikipedia Markdown mixed with broken wikitext is a strong sign; Markdown alone is not (developers, Reddit, Discord, Notes and Docs users write it). Run on the rendered paper, not on a Markdown source file where these are legitimate.",
+    "patterns": [
+      "(?:^|\\n)[ \\t]*#{1,6}[ \\t]+\\S",
+      "\\[[^\\]\\n]{1,120}\\]\\((?:https?:\\/\\/|www\\.)[^)\\s]+\\)",
+      "(?:^|\\n)[ \\t]*(?:-{3}|\\*{3}|_{3})[ \\t]*(?=\\n|$)",
+      "\\x60{3}"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Render or strip Markdown before the paper leaves the workspace.",
+    "check": "regex",
+    "source": "M:931-937; K:5-101",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "markup.code-fence-wikitext",
+    "category": "markup",
+    "name": "Wikitext wrapped in a Markdown code fence",
+    "description": "Leading ```wiki / ```wikitext / ```mediawiki (sometimes with id=...) or a stray trailing ``` copied from a chat window. G15 lists it as a technical indicator.",
+    "patterns": [
+      "\\x60{3}[ \\t]*(?:wiki|wikitext|mediawiki)\\b"
+    ],
+    "severity": "hard",
+    "applies_to_papers": false,
+    "fix": "Remove; then re-check the whole text, which was pasted from a chatbot.",
+    "check": "regex",
+    "source": "M:935; B:4-24; G:6",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "markup.chatbot-citation-artifacts",
+    "category": "markup",
+    "name": "Exposed chatbot citation and formatting internals",
+    "description": "Unambiguous residue of a chat interface. ChatGPT: :contentReference[oaicite:0]{index=0}, oai_citation, merged link labels like \"Wikipedia+1\" or \"Ignyte+3Microsoft Learn+3\", citeturn0search0 / turn0image0 / turn0news0 (with private-use characters), ({\"attribution\":{\"attributableIndex\":\"1009-1\"}}). Gemini: [cite: 17], [span_2](start_span), <mark> highlight tags. Grok: <grok-card data-id=...>, grok_render_citation_card_json. DeepSeek: lenticular brackets with daggers. Perplexity: [attached_file:1], [web:1], ppl-ai-file-upload URLs. Unclassified since June 2026: :::writing{variant=\"document\" id=\"68427\"} (also \"standard\", \"chat_message\", translated forms).",
+    "patterns": [
+      "contentReference\\s*\\[\\s*oaicite:\\s*\\d+\\s*\\]",
+      "\\boai(?:cite|_citation)\\b",
+      "\\b(?:cite)?turn\\d+(?:search|image|news|file|view|fetch|product|academia)\\d+\\b",
+      "attributableIndex",
+      "\\[cite:\\s*\\d+(?:\\s*,\\s*\\d+)*\\]",
+      "\\[span_\\d+\\]\\((?:start|end)_span\\)",
+      "<\\/?mark>",
+      "grok[-_](?:card|render_citation_card_json)",
+      "\\u3010\\d+\\u2020[^\\u3011]{0,20}\\u3011",
+      "\\[(?:attached_file|web):\\d+\\]",
+      "ppl-ai-file-upload",
+      ":::\\s*(?:writing|\\u00E9criture)\\s*\\{",
+      "\\bwriting\\{variant\\s*=",
+      "\\b[a-z]{3,40}\\+[1-9](?=[a-z]{2,}|\\s|[.,;)]|$)"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Remove, then verify every claim the marker was attached to: the text came straight from a chatbot.",
+    "check": "regex",
+    "source": "M:936; K:243-444; G:6",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "markup.broken-wikitext",
+    "category": "markup",
+    "name": "Broken wikitext (dropped colon-words, nowiki wrapping, garbled templates)",
+    "description": "Wiki-specific copy-paste damage: the colon and the next word vanish ({{DEFAULTSORT, John}}, [[Category people]], \"Draft of Lives\", \"per WP, WP and WP\"), whole articles wrapped in <nowiki>, garbled AfC templates. \"Category people\" is a strong tell because humans do not make that error.",
+    "patterns": [
+      "\\[\\[Category (?!:)[a-z]",
+      "\\{\\{DEFAULTSORT,",
+      "\\bWP(?:,| and) WP\\b",
+      "<nowiki>"
+    ],
+    "severity": "hard",
+    "applies_to_papers": false,
+    "fix": "Not relevant to papers.",
+    "check": "regex",
+    "source": "K:176-241; C:1459-1463; N:35",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "markup.nonexistent-categories-templates",
+    "category": "markup",
+    "name": "Non-existent categories and templates",
+    "description": "Hallucinated red-link categories (SEO-like or renamed ones) and invented infoboxes or parameters, or templates deleted after the model's cutoff. Corroborating evidence only: humans make similar mistakes.",
+    "patterns": [],
+    "severity": "soft",
+    "applies_to_papers": false,
+    "fix": "Not relevant to papers.",
+    "check": "judgement",
+    "source": "K:446-496",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "citations.dead-links",
+    "category": "citations",
+    "name": "Several broken external links",
+    "description": "In new text, several dead links (non-existent sites, 404s) that are also missing from the Internet Archive suggest the links never existed. Exclusions: paywalled or institution-only links, links mangled by bots, links missing a start or end (human copy-paste). Procedure: extract URLs, request each, check the Wayback Machine for failures.",
+    "patterns": [],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Every link in a paper must resolve and say what the sentence claims. Replace or remove dead ones before sending.",
+    "check": "heuristic",
+    "source": "M:944-947; G:5",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "citations.invalid-doi-isbn",
+    "category": "citations",
+    "name": "Invalid ISBN checksums and unresolvable DOIs",
+    "description": "An ISBN that fails its checksum (and has no WorldCat record) or a DOI that does not resolve suggests a hallucinated reference. Procedure: validate ISBN-10/13 checksums; resolve each DOI at doi.org.",
+    "patterns": [],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Check every identifier before it goes in.",
+    "check": "heuristic",
+    "source": "M:949-951; G:5",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "citations.doi-unrelated",
+    "category": "citations",
+    "name": "DOIs that resolve to unrelated papers",
+    "description": "Plausible-looking citations whose DOI belongs to a different article, with impossible details (an author dead 30 years at publication, an issue that lists no such paper). Low PubMed IDs inserted by a 2018-2023 VisualEditor bug look similar but are not AI.",
+    "patterns": [],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Resolve every DOI and compare title, authors and year with the citation.",
+    "check": "judgement",
+    "source": "M:953-966; G:5",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "citations.book-without-pages",
+    "category": "citations",
+    "name": "Book citations without page numbers or links",
+    "description": "Book references with no page number cannot verify the sentence; others give a page that does not contain the claim. Suspicious when the book is general or famous in its field and no online-copy link is given. Heuristic: flag book citations (ISBN, publisher, edition) with no p./pp.",
+    "patterns": [],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Give the page and, where possible, a link to the passage; quote it if the claim is load-bearing.",
+    "check": "heuristic",
+    "source": "M:968-986",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "citations.footnote-backlink-arrows",
+    "category": "citations",
+    "name": "Footnote back-link arrows and broken reference reuse",
+    "description": "Chat interfaces leave the return arrow character around footnotes; some tools repeat a malformed reference marker (<sup>[3]</sup>) after every sentence.",
+    "patterns": [
+      "\\u21A9"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Rebuild footnotes in the paper's own citation style.",
+    "check": "regex",
+    "source": "M:988-1015",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "citations.utm-source",
+    "category": "citations",
+    "name": "Chatbot tracking parameters in URLs",
+    "description": "utm_source=chatgpt.com or utm_source=openai (ChatGPT), utm_source=copilot.com (Copilot), referrer=grok.com (Grok). Near-proof a chatbot found the link (Google occasionally indexes such URLs), but not proof it wrote the prose.",
+    "patterns": [
+      "[?&]utm_source=(?:chatgpt\\.com|openai|copilot\\.com|perplexity(?:\\.ai)?|claude\\.ai|gemini(?:\\.google\\.com)?)\\b",
+      "[?&]referrer=grok\\.com\\b"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Strip tracking parameters, open the source, and confirm it supports the sentence.",
+    "check": "regex",
+    "source": "M:1017-1041; N:35",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "citations.unused-named-refs",
+    "category": "citations",
+    "name": "Named references declared but unused",
+    "description": "Wiki-specific: list-defined references never cited inline (often with escaped quotes like name=\\\"x\\\"), or named references never defined.",
+    "patterns": [
+      "<references>\\s*<ref name="
+    ],
+    "severity": "soft",
+    "applies_to_papers": false,
+    "fix": "Not relevant to papers beyond: every source listed must be cited in the text.",
+    "check": "regex",
+    "source": "M:1043-1077",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "citations.outdated-access-date",
+    "category": "citations",
+    "name": "Access dates older than the text",
+    "description": "Historical sign: citations stamped with an access date well before the edit (an article from December 2025 citing access-date 12 December 2024). Newer chatbots rarely do it; copied citations explain many cases.",
+    "patterns": [],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Access dates are the day you actually opened the source.",
+    "check": "heuristic",
+    "source": "M:1471-1473",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "comments.letter-cliches",
+    "category": "comments",
+    "name": "Letterlike salutation and valediction cliches",
+    "description": "Generated messages open with \"I hope this message finds you well\" and close with \"Thank you for your time and consideration\", \"Please do not hesitate to reach out\", \"I appreciate your time and attention\". Formal letters used these long before LLMs, so on Wikipedia they are weak alone; in a partner letter they never belong.",
+    "patterns": [
+      "\\bI hope (?:this|my) (?:message|email|e-mail|note|letter) finds you (?:well|in good health)\\b",
+      "\\bthank you for your time and consideration\\b",
+      "\\bplease do not hesitate to (?:reach out|contact)\\b",
+      "\\bI appreciate your time and attention\\b"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Open with the result or the news and close with a plain sign-off.",
+    "check": "regex",
+    "source": "C:1133-1183; C:1510-1512; M:789",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "comments.formal-letter-openers",
+    "category": "comments",
+    "name": "Formal openers: \"I am writing to\", \"Dear Sir/Madam\"",
+    "description": "Weaker letter formulas. \"Dear Partners\" is normal for a partnership letter and is not matched.",
+    "patterns": [
+      "\\bI am writing to (?:request|inform|express|ask|follow up|share|respectfully)\\b",
+      "\\bdear (?:sir|madam|sir\\/madam|sir or madam|editors?|hiring manager)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Start with the point.",
+    "check": "regex",
+    "source": "C:1133-1136",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "comments.assurance-and-intent",
+    "category": "comments",
+    "name": "Assurances of commitment, intent and diligence",
+    "description": "Formulaic statements of good intent, including the denial formula \"My intention is not to promote X but to...\": aligns with [our] goals/mission, I assure you, I have taken the time to, Going/Moving forward I will, I am committed to, My aim/goal/intention is to, I have (carefully) reviewed. Corporate letters use \"we remain committed to\" too, which is why this is soft.",
+    "patterns": [
+      "\\bI assure you\\b",
+      "\\b(?:my|our) (?:intention|intent|aim|goal|purpose) (?:is|was) not to\\b",
+      "\\b(?:I am|I['\\u2019]m|we are|we['\\u2019]re|I remain|we remain) (?:fully |deeply |firmly |strongly )?committed to\\b",
+      "\\b(?:going|moving) forward,? (?:I|we) will\\b",
+      "\\bmy (?:aim|goal|intent(?:ion)?) (?:is|was) to\\b",
+      "\\bI have taken the time to\\b",
+      "\\baligns? with (?:wikipedia['\\u2019]s|our|the firm['\\u2019]s|the company['\\u2019]s) (?:goals|mission|values|guidelines|standards)\\b",
+      "\\bI (?:have )?carefully reviewed\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Show the commitment with an action, a number or a date; drop statements about intent.",
+    "check": "regex",
+    "source": "C:14-65; C:166-216; C:259-261; C:1834-1836",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "comments.feedback-requests",
+    "category": "comments",
+    "name": "Stock requests for feedback or review",
+    "description": "If there are any specific concerns..., I would appreciate/welcome any further feedback/guidance/input, Could an experienced/independent editor review..., I welcome contributions to ensure the article meets the guidelines.",
+    "patterns": [
+      "\\bif (?:there are|you have) any (?:specific )?(?:concerns|areas|issues|passages|sections)\\b",
+      "\\bI (?:would appreciate|welcome|look forward to) (?:any )?(?:additional |further )?(?:feedback|guidance|input|suggestions|contributions)\\b",
+      "\\b(?:can|could|would) an? (?:experienced|independent|uninvolved|neutral) (?:editor|administrator|reviewer)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Ask a specific question or none.",
+    "check": "regex",
+    "source": "C:363-366; C:543-546; C:1124-1131",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "comments.stock-phrases",
+    "category": "comments",
+    "name": "Comment stock phrases: to clarify, concrete, happy to, respectfully, I understand",
+    "description": "Catch-all phrases from suspected AI comments: \"To clarify,\" at sentence start; \"concrete evidence/examples\"; \"I am happy to ...\"; \"I respectfully request/contest\"; \"I understand the importance of / your concern regarding / that [X] has strict policies\"; plus customer-service lines from the page's collaborative-communication list that humans also write in letters (\"happy to help\", \"feel free to\"). Each is normal English in isolation; the rigid formula is the tell.",
+    "patterns": [
+      "\\b(?:happy|glad) to help\\b",
+      "\\bfeel free to (?!ask\\b|let me know\\b)",
+      "(?:^|[.!?][\"')\\u201D\\u2019]?\\s+|\\n\\s*)(?:just )?to clarify,",
+      "\\bconcrete (?:evidence|examples?|proof)\\b",
+      "\\bI(?:['\\u2019]m| am| would be| will be|['\\u2019]d be) happy to\\b",
+      "\\bI respectfully (?:request|contest|disagree|submit|ask)\\b",
+      "\\bI (?:fully |completely )?understand (?:the importance of|your concerns?|that \\w+ has (?:strict|clear))\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Say the thing directly.",
+    "check": "regex",
+    "source": "C:1185-1458",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "comments.a-particularly-b",
+    "category": "comments",
+    "name": "\"A, particularly B\" constructions",
+    "description": "\"I understand the importance of following the guidelines, particularly the ones on notability\" instead of naming the specific thing directly. Very common in human prose too; density only.",
+    "patterns": [
+      ", particularly (?:the |those |regarding |in |on |with )?\\w+"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Name the specific item directly.",
+    "check": "regex",
+    "source": "C:1278-1307",
+    "nomad_per_10k_words": 0.18
+  },
+  {
+    "id": "comments.apologies",
+    "category": "comments",
+    "name": "Half-hearted apologies for \"any\" problems",
+    "description": "Apologising for \"any\" disruption one \"may have\" caused, or for what \"could be interpreted as\" a problem, instead of naming the error. Matters for letters that report a mistake.",
+    "patterns": [
+      "\\bI apologi[sz]e for any\\b",
+      "\\bany (?:inconvenience|confusion|disruption|violations?) (?:this|I|that|it|we) (?:may|might) have (?:caused|committed)\\b",
+      "\\bcould be (?:interpreted|perceived) as\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Name the error, its cost and what changes: \"We overpaid for X. It cost the fund 1.2%. We now cap position size at entry.\"",
+    "check": "regex",
+    "source": "C:1889-1911",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "comments.chat-log-paste",
+    "category": "comments",
+    "name": "Pasted chat logs",
+    "description": "Conversation transcripts pasted with their speaker labels: \"You said:\", \"ChatGPT said:\".",
+    "patterns": [
+      "\\b(?:you said|chatgpt said|claude said|gemini said|copilot said):"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Remove; rewrite from the sources.",
+    "check": "regex",
+    "source": "C:1735-1802",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "comments.claude-self-description",
+    "category": "comments",
+    "name": "\"Claude (Anthropic)\" self-description",
+    "description": "Claude-written AI-use disclaimers tend to explain what Claude is: \"I used Claude (Anthropic's AI assistant) to...\". Soft here because a house disclosure line may legitimately name Anthropic.",
+    "patterns": [
+      "\\bClaude \\(Anthropic(?:['\\u2019]s AI assistant)?\\)",
+      "\\bAnthropic['\\u2019]s AI assistant\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Use the house disclosure wording only.",
+    "check": "regex",
+    "source": "C:1971-1993",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "comments.subject-lines",
+    "category": "comments",
+    "name": "Email subject lines pasted into text",
+    "description": "Messages that begin with a line meant for an email Subject field, followed by letter-style prose.",
+    "patterns": [
+      "(?:^|\\n)[ \\t]*subject:[ \\t]+\\S"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Remove the subject line from the body.",
+    "check": "regex",
+    "source": "C:1514-1561",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "comments.wiki-process-tells",
+    "category": "comments",
+    "name": "Wiki-process tells in discussions",
+    "description": "Talk-page specific: invented or misquoted policies and shortcuts, citing only \"WP\", stacks of shortcuts, spelling out core policies (verifiability (WP:V), neutral point of view (WP:NPOV)...), transcluded maintenance banners, comments split into titled sections or subheadings, demands for \"concrete\" proof, dismissing AI concerns as \"speculation\", \"let's focus on content\", requests for an uninvolved editor, edit-request preambles, canned unblock requests and ANI reports, sealioning, wikilawyering, accusatory policy shopping, a clerk or customer-service tone.",
+    "patterns": [
+      "\\b(?:per|see|under) WP:[A-Z0-9]+(?:,? (?:and )?WP:[A-Z0-9]+){2,}"
+    ],
+    "severity": "soft",
+    "applies_to_papers": false,
+    "fix": "Not relevant to papers, except the customer-service tone, which partner letters must avoid.",
+    "check": "judgement",
+    "source": "M:1079-1094; C:110-1110; C:1563-1733; C:1913-1969",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "edit-summaries.canned-assurance",
+    "category": "edit-summaries",
+    "name": "Process narration: assurances of clarity, flow, tone and compliance",
+    "description": "AI edit summaries (and AI cover notes) narrate the edit with stacked assurances: ensured that... adheres to, refined, enhanced, enriched, streamlined, improved, in compliance with, [Wikipedia] guidelines/style/standards, revised, verifiability, neutrality, neutral tone, encyclopedic tone, clarity, flow. The more stacked, the stronger. In a paper the same residue appears as \"This letter has been refined for clarity and flow\".",
+    "patterns": [
+      "\\b(?:ensur(?:ed|ing|es)|to ensure) (?:that )?(?:the )?(?:\\w+ ){0,3}(?:adheres?|complies|aligns|conforms) (?:to|with)\\b",
+      "\\b(?:refined|enhanced|enriched|streamlined|improved|tightened|polished) (?:the )?(?:\\w+ )?(?:for )?(?:clarity|flow|readability|coherence)\\b",
+      "\\b(?:for|to improve|improving|improved) (?:clarity|readability|flow)(?:,? (?:and )?(?:clarity|flow|readability|neutrality|consistency|concision|tone))+\\b",
+      "\\b(?:a |more )?(?:neutral|encyclopedic),? (?:and )?(?:balanced )?tone\\b",
+      "\\bin (?:compliance|accordance) with (?:the )?(?:\\w+ ){0,2}(?:guidelines|standards|style guide|manual of style|policies)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Never describe the editing inside the paper. A cover note says what changed in plain words: \"Cut the history section; added Q3 numbers.\"",
+    "check": "regex",
+    "source": "M:1096-1140",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "edit-summaries.preserved-retained",
+    "category": "edit-summaries",
+    "name": "Mentions of what was preserved, retained or avoided",
+    "description": "Humans rarely mention what they did not change; a prompted model does (\"while preserving the original meaning and technical details\", \"preserved references and categories\"). Words: preserved/preserving, retained/retaining, avoided/avoiding, ensured/ensuring, aimed/aiming to.",
+    "patterns": [
+      "\\bwhile (?:preserving|retaining|maintaining|keeping) (?:the )?(?:original|existing|core|key|overall|underlying)\\b",
+      "\\b(?:preserved|retained) (?:the )?(?:original|existing|references|categories|structure|meaning|wording|voice)\\b",
+      "\\b(?:avoided|avoiding) (?:any )?(?:promotional|speculative|unsourced|editoriali[sz]ing)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Say only what changed.",
+    "check": "regex",
+    "source": "M:1142-1163",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "edit-summaries.citation-emphasis",
+    "category": "edit-summaries",
+    "name": "Overemphasis on sources being reliable and verified",
+    "description": "Insists content is \"sourced\", \"verified\", backed by \"independent/reliable/secondary/third-party/peer-reviewed sources\", rather than showing them. Page words: added sourced/verified information/content/section, added coverage/citations/references, improved attribution, with independent/reliable/secondary/third-party/peer-reviewed sources.",
+    "patterns": [
+      "\\badded (?:sourced|verified|cited|referenced) (?:information|content|details|section|material|infobox)\\b",
+      "\\b(?:with|from|using|citing) (?:independent|reliable|secondary|third-party|peer-reviewed|reputable)(?:,? (?:and )?(?:independent|reliable|secondary|third-party|peer-reviewed|reputable))* sources\\b",
+      "\\b(?:improved|strengthened|enhanced) (?:the )?(?:sourcing|attribution|citations)\\b",
+      "\\ball (?:claims|figures|facts|numbers|sources) (?:are |have been )?(?:verified|sourced|credible|fact-checked)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Show the sources (a Sources section with named, dated documents) instead of asserting they are reliable.",
+    "check": "regex",
+    "source": "M:1165-1182; C:110-164",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "edit-summaries.wiki-only",
+    "category": "edit-summaries",
+    "name": "Parameter-name itemising and \"per reviewer feedback\"",
+    "description": "Wiki-specific: summaries that itemise infobox or template parameters with their markup, mention \"inline citations\" and \"internal links\", or state the obvious \"addressed reviewer feedback\" after an AfC decline.",
+    "patterns": [
+      "\\b(?:infobox|template) parameters?\\b",
+      "\\b(?:addressing|addressed|per|in response to) (?:the )?reviewer(?:['\\u2019]s|s['\\u2019])? (?:feedback|comments)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": false,
+    "fix": "Not relevant to papers.",
+    "check": "regex",
+    "source": "M:1184-1204",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "misc.style-shift",
+    "category": "misc",
+    "name": "Pronounced shift in writing style",
+    "description": "Sudden flawless prose next to the same writer's ordinary messages, or a writer whose style tracks each year's model. The reverse (style unchanged since before 2022) argues against AI. For co-written partner letters: a section that suddenly reads polished and generic.",
+    "patterns": [],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Ghostwrite from the partner's own notes and phrasing; keep each partner's voice consistent with their earlier letters.",
+    "check": "judgement",
+    "source": "M:1207-1210",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "misc.wiki-workflow-signs",
+    "category": "misc",
+    "name": "AfC submission statements, pre-declined templates, canned user pages, permissions gaming",
+    "description": "Wiki-specific: \"Reviewer note (for AfC): This draft is a neutral and well-sourced biography...\", a pre-declined {{AfC submission|d}} header, maintenance or protection templates on a brand-new page, user pages with \"About Me\", \"My Interests\", \"Let's Connect!\" and emoji, and bursts of benign AI edits to raise edit counts.",
+    "patterns": [
+      "\\breviewer note\\b",
+      "\\{\\{AfC submission\\|d\\b",
+      "\\b(?:about me|my interests|let['\\u2019]s connect|let['\\u2019]s collaborate|how I contribute|welcome to my (?:user )?page)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": false,
+    "fix": "Not relevant to papers.",
+    "check": "regex",
+    "source": "M:1212-1288",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "misc.content-bias",
+    "category": "misc",
+    "name": "Biases in content",
+    "description": "Training-data skew (for example toward Western sources) and weaker, more hallucination-prone coverage of less-documented languages and regions.",
+    "patterns": [],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "For non-US companies and markets, check local-language primary sources.",
+    "check": "judgement",
+    "source": "M:1299-1301",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "historical.promotional-hard",
+    "category": "historical",
+    "name": "Travel-brochure promotional language (2023-2025)",
+    "description": "Older models wrote like a press release or travel guide even when asked for neutral prose: nestled, in the heart of, breathtaking, natural beauty, diverse array, captivates, a fascinating glimpse, worth visiting. Less common since 2024 unless asked for. Zero hits in the Nomad letters.",
+    "patterns": [
+      "\\bnestled\\b",
+      "\\bin the heart of\\b",
+      "\\bbreathtaking(?:ly)?\\b",
+      "\\bnatural beauty\\b",
+      "\\bdiverse array\\b",
+      "\\bcaptivat(?:es|ing|ed)\\b",
+      "\\bfascinating glimpse\\b",
+      "\\bworth visiting\\b"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Replace the adjective with the fact that earned it.",
+    "check": "regex",
+    "source": "M:1342-1375",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "historical.promotional-soft",
+    "category": "historical",
+    "name": "Promotional language, softer words (2023-2025)",
+    "description": "The rest of the page's promotional list: boasts a, rich, profound, enhancing, showcasing, exemplifies, commitment to, groundbreaking, renowned, featuring; plus marketing buzzspeak (cutting edge, thought leader, award-winning, state of the art, best in class, game changer). Note the page: AI text tended to avoid superlatives like \"the best\"; current output is promotional in what it includes (awards) more than in its words.",
+    "patterns": [
+      "\\brich (?:cultural |natural |architectural )?(?:heritage|history|tradition)\\b",
+      "\\bprofound(?:ly)?\\b",
+      "\\bexemplif(?:y|ies|ied|ying)\\b",
+      "\\bcommitment to\\b",
+      "\\bgroundbreaking\\b",
+      "\\brenowned\\b",
+      "\\bseamless(?:ly)?\\b",
+      "\\bcutting[- ]edge\\b",
+      "\\bstate[- ]of[- ]the[- ]art\\b",
+      "\\bbest[- ]in[- ]class\\b",
+      "\\bgame[- ]chang(?:er|ers|ing)\\b",
+      "\\bthought leader(?:ship|s)?\\b",
+      "\\baward[- ]winning\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Replace praise with the number or event behind it.",
+    "check": "regex",
+    "source": "M:1344-1348; Z:8-20",
+    "nomad_per_10k_words": 0.18
+  },
+  {
+    "id": "historical.knowledge-cutoff",
+    "category": "historical",
+    "name": "Knowledge-cutoff statements (2022-2023)",
+    "description": "Disclaimers from fixed-cutoff models: \"Up to my last training update\", \"As of my last knowledge update in January 2022, I don't have specific information\". G15 treats them as unambiguous.",
+    "patterns": [
+      "\\bas of my (?:last|latest|most recent) (?:knowledge |training )?(?:update|cut-?off|training)\\b",
+      "\\bup to my (?:last|latest) (?:training|knowledge) (?:update|cut-?off)\\b",
+      "\\bmy (?:knowledge|training) cut-?off\\b",
+      "\\bI (?:don['\\u2019]t|do not) have (?:access to )?(?:real-time|current|up-to-date|live) (?:information|data)\\b"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Check the fact and date it.",
+    "check": "regex",
+    "source": "M:1377-1387; G:4",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "historical.section-summaries",
+    "category": "historical",
+    "name": "Summary sentences and \"Conclusion\" sections",
+    "description": "Older models end sections by restating the point (\"In summary, ...\", \"In conclusion, ...\", \"Overall, ...\") or add a \"Conclusion\" section. Still seen after 2024 because old models stay in use. Zero hits in the Nomad letters.",
+    "patterns": [
+      "(?:^|[.!?][\"')\\u201D\\u2019]?\\s+|\\n\\s*)(?:in summary|in conclusion|to sum up|to summari[sz]e|all in all|in essence|to recap|in closing)[,:]",
+      "(?:^|[.!?][\"')\\u201D\\u2019]?\\s+|\\n\\s*)overall,",
+      "(?:^|\\n)[ \\t]*#*[ \\t]*conclusions?:?[ \\t]*(?=\\n|$)"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "End on the last new point or the next action. The reader was just there.",
+    "check": "regex",
+    "source": "M:1389-1417",
+    "nomad_per_10k_words": 0.09
+  },
+  {
+    "id": "historical.prompt-refusal",
+    "category": "historical",
+    "name": "Prompt refusals and AI self-reference",
+    "description": "\"As an AI language model, I can't...\", \"as a large language model\", \"I cannot offer medical advice, but I can...\", \"I'm sorry\". Now rare. Patterns require the first person, so AI-sector research (\"rebranded as an AI company\", \"classified as a large language model\") is not flagged.",
+    "patterns": [
+      "\\bas an AI(?: language)?(?: model| assistant)?,? (?:I|my)\\b",
+      "\\bas a (?:large )?language model,? (?:I|my)\\b",
+      "\\bI cannot (?:offer|provide|give) (?:medical|legal|financial|investment|personal) advice\\b",
+      "\\bI(?:['\\u2019]m| am) (?:sorry|unable)(?:,? but|,) I (?:can['\\u2019]t|cannot)\\b",
+      "\\bI (?:can['\\u2019]t|cannot) (?:directly )?(?:browse|access the internet|add content)\\b"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Delete.",
+    "check": "regex",
+    "source": "M:1419-1426; G:4",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "historical.em-dash",
+    "category": "historical",
+    "name": "Em dashes (2022 to September 2026)",
+    "description": "LLMs used far more em dashes than non-professional writers, often spaced and formulaic for punch. Weak alone and commoner in discussions than articles. OpenAI suppressed them from GPT-5.1; a July 2026 study found only Claude above professional writers; since September 2026 many models avoid them entirely. The Nomad letters have 2 em dashes in about 111,000 words. House rule for these papers: zero em dashes.",
+    "patterns": [
+      "\\u2014",
+      "\\w--\\w|\\s--\\s"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Use a full stop, comma, colon or brackets.",
+    "check": "regex",
+    "source": "M:1428-1464; X:Graphite2026",
+    "nomad_per_10k_words": 0.18
+  },
+  {
+    "id": "historical.punctuation-monotony",
+    "category": "historical",
+    "name": "Comma-and-full-stop monotony (new in late 2026)",
+    "description": "Side effect of hard-coding models against em dashes: almost no other punctuation, more commas and full stops than human text, sentences held to roughly 8 to 20 words (the page marks the punctuation claim \"citation needed\"). Graphite (Sept 2026) also finds lower sentence-length variation and far fewer parenthetical asides in AI text. Heuristic: over 400 words with no colon, semicolon, bracket or dash, or sentence-length sd/mean below about 0.35 (the Nomad letters measure 0.63 with a simple sentence split; the partner-papers eval ground rules give 0.68).",
+    "patterns": [],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Vary sentence length on purpose; use a colon, semicolon or bracket where the logic calls for one.",
+    "check": "heuristic",
+    "source": "M:404; M:1435; X:Graphite2026",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "historical.abrupt-cutoff",
+    "category": "historical",
+    "name": "Abrupt cut-offs",
+    "description": "Text that stops mid-sentence where a token limit hit. Also caused by bad copy-paste or copyright-violating excerpts.",
+    "patterns": [],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Check the last paragraph of every section ends with a complete sentence.",
+    "check": "heuristic",
+    "source": "M:1466-1469",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "historical.elegant-variation",
+    "category": "historical",
+    "name": "Elegant variation (synonym cycling)",
+    "description": "Repetition penalties make older models rotate names for one thing (\"the constraints of socialist realism\", \"Soviet artistic constraints\", \"state-imposed artistic norms\"). Non-native writers taught to avoid repetition (Italian schools, for example) do it too. Pieces generated separately may not show it.",
+    "patterns": [],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Pick one name for each thing and keep it.",
+    "check": "judgement",
+    "source": "M:1475-1497; H:219-222",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "outside.excess-vocabulary-extra",
+    "category": "outside-research",
+    "name": "Excess words from PubMed studies not on the page list",
+    "description": "Juzek and Ward (COLING 2025) list 21 focal words that spiked in PubMed abstracts 2020 to 2024 (delves +6697%, showcasing +1396%, underscores +904%, comprehending +899%, surpassing +667%, advancements +278%...). Those already on the page are scanned elsewhere; this entry adds the rest. Kobak et al. (Science Advances 2025) add common words with large excess such as potential, findings and crucial, too common to scan.",
+    "patterns": [
+      "\\b(?:comprehending|surpass(?:es|ing)|advancements)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Plain words; in investment prose \"surpass\" usually wants the number.",
+    "check": "regex",
+    "source": "X:Juzek&Ward2025 Table 2; X:Kobak2025",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "outside.peer-review-adjectives",
+    "category": "outside-research",
+    "name": "Peer-review adjectives (Liang et al. 2024)",
+    "description": "In ICLR 2024 reviews \"commendable\", \"meticulous\" and \"intricate\" became 9.8, 34.7 and 11.2 times more likely per sentence; \"innovative\", \"versatile\" and \"comprehensive\" also rose. The first three are in the hard vocabulary entry.",
+    "patterns": [
+      "\\b(?:innovative|versatile|noteworthy)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Say what is new and how much better, with the number.",
+    "check": "regex",
+    "source": "X:Liang2024ICML",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "outside.reinhart-style-rates",
+    "category": "outside-research",
+    "name": "Grammar rates: participial clauses, nominalisations, fewer agentless passives",
+    "description": "Instruction-tuned LLMs use present participial clauses at 2 to 5 times and nominalisations at 1.5 to 2 times the human rate; GPT-4o uses agentless passives at about half the human rate. Heuristic: count \", [verb]ing\" clauses and -tion/-ment/-ity/-ness nouns per 100 words and compare with the Nomad baseline.",
+    "patterns": [],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Prefer verbs to nouns (\"we decided\", not \"the decision was made to\"); end sentences on the fact.",
+    "check": "heuristic",
+    "source": "X:Reinhart2025PNAS",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "outside.reinhart-signature-words",
+    "category": "outside-research",
+    "name": "Model signature words (camaraderie, palpable, unease)",
+    "description": "ChatGPT versions used \"camaraderie\" and \"tapestry\" about 150 times more than humans; Llama variants \"unease\" 60 to 100 times; both favoured \"palpable\" and \"intricate\".",
+    "patterns": [
+      "\\b(?:camaraderie|palpable|unease)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Plain words with a fact behind them.",
+    "check": "regex",
+    "source": "X:Reinhart2025PNAS",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "outside.graphite-gpt6-frames-hard",
+    "category": "outside-research",
+    "name": "GPT-6 frames at 100x or more the human rate (Graphite 2026)",
+    "description": "From 10,000 pre-ChatGPT human web articles vs 10,000 per model: \"the _ is not simply\" 576x, \"matters because\" 357x, \"rather than relying\" 187x, \"another dimension\" 117x, \"distinction matters\" (zero in the human corpus). Zero hits in the Nomad letters.",
+    "patterns": [
+      "\\bthe [\\w-]+ is not simply\\b",
+      "\\bdistinction matters\\b",
+      "\\bmatters because\\b",
+      "\\brather than relying (?:on|upon)\\b",
+      "\\banother dimension\\b"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "State the claim and its evidence directly; no \"why it matters\" scaffolding.",
+    "check": "regex",
+    "source": "X:Graphite2026",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "outside.graphite-gpt6-soft",
+    "category": "outside-research",
+    "name": "GPT-6 words and frames below 100x (Graphite 2026)",
+    "description": "dependable 59x, practical 26x, \"together these\" 95x, \"without requiring\" 70x, \"without losing\" 22x, \"without sacrificing\" 6.4x, \"not simply\" 157x (one human use in Nomad), hedges \"may provide\" and \"can provide\" (two Nomad uses). Graphite also lists meaningful (13x) and \"not necessarily\" (18x), but the Nomad letters use them 16 and 12 times, so they are not scanned: in investment prose they are ordinary words. GPT-6 also uses em dashes at about one-eighth of the human rate and fewer marketing words than GPT-4.1.",
+    "patterns": [
+      "\\bdependable\\b",
+      "\\btogether,? these\\b",
+      "\\bwithout (?:requiring|losing|sacrificing)\\b",
+      "\\bnot simply\\b",
+      "\\b(?:may|can) provide\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Use the plain verb and the number.",
+    "check": "regex",
+    "source": "X:Graphite2026",
+    "nomad_per_10k_words": 0.27
+  },
+  {
+    "id": "outside.graphite-claude-frames-hard",
+    "category": "outside-research",
+    "name": "Claude Opus 5 frames at 100x or more the human rate (Graphite 2026)",
+    "description": "Claude-specific (relevant because Claude drafts these papers): \"rather than merely\" 160x, \"less like a _ and more like\" 105x (about 125 uses vs one human). Zero hits in the Nomad letters. Graphite's \"is genuinely\" (1,021 uses vs 4) is NOT hard here because the Nomad letters use it five times (a repeated boilerplate line, \"Nomad's orientation is genuinely long term\").",
+    "patterns": [
+      "\\brather than merely\\b",
+      "\\bless like (?:a |an )?[\\w-]+(?: [\\w-]+)? and more like\\b"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Say what it is, with the evidence.",
+    "check": "regex",
+    "source": "X:Graphite2026",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "outside.graphite-claude-soft",
+    "category": "outside-research",
+    "name": "Claude Opus 5 words and frames below 100x (Graphite 2026)",
+    "description": "deliberate 26x, measured 4.2x, steady 6x, \"what comes next\" 28x, \"looking ahead the\" 33x, \"rather than simply\" 43x, \"matters more than\" 93x, \"without losing/sacrificing/compromising\", \"is genuinely\"; relative to GPT-6 (not humans): \"every single\" 112x, \"enormously\" 45x, \"single most\" and \"arguably the most\". Claude Opus 5 also scores about 2.5x human on \"mannered prose\" and uses em dashes at about the human rate.",
+    "patterns": [
+      "\\bdeliberate(?:ly)?\\b",
+      "\\b(?:a |more |is |was )measured (?:approach|pace|response|way|tone|view)\\b",
+      "\\bwhat comes next\\b",
+      "\\blooking ahead,? (?:the|we|our)\\b",
+      "\\brather than simply\\b",
+      "\\bmatters more than\\b",
+      "\\bwithout compromising\\b",
+      "\\bis genuinely\\b",
+      "\\b(?:every single|enormously|single most|arguably the most)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Plain words; one emphasis word per page at most.",
+    "check": "regex",
+    "source": "X:Graphite2026",
+    "nomad_per_10k_words": 0.81
+  },
+  {
+    "id": "outside.graphite-gemini",
+    "category": "outside-research",
+    "name": "Gemini 3.1 Pro intensifiers and frames (Graphite 2026)",
+    "description": "incredibly 18x, profound 25x, immense 22x, remarkably 19x, \"furthermore the\" 43x, \"ultimately this\" 78x, \"additionally the\" 8.6x, \"is not just a _ it is\" 153x, \"instead it is\" 29x, \"absolutely essential\" 32x; intensifiers overall 13x human; em dashes nearly gone, contractions nearly gone. \"is not just a _, it is\" is scanned under negative parallelism, so it is not repeated here.",
+    "patterns": [
+      "\\b(?:incredibly|immense(?:ly)?|remarkabl[ey])\\b",
+      "(?:^|[.!?][\"')\\u201D\\u2019]?\\s+|\\n\\s*)(?:furthermore|ultimately),? (?:the|this)\\b",
+      "\\babsolutely essential\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Cut intensifiers; give the measurement.",
+    "check": "regex",
+    "source": "X:Graphite2026",
+    "nomad_per_10k_words": 0.27
+  },
+  {
+    "id": "outside.graphite-style-profile",
+    "category": "outside-research",
+    "name": "Style profile of 2026 models (Graphite 2026)",
+    "description": "Average word length 5.2 to 5.7 characters (human 4.9), higher within-text vocabulary diversity, lower sentence-length variation, far fewer parenthetical asides, and humans use exclamation marks over 100 times as often as current models. Older well-known tells (delve, crucial) are now used less than humans use them by GPT-6, so word lists alone miss 2026 text.",
+    "patterns": [],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Short words, varied sentence length, an occasional aside in brackets; measure against the Nomad baseline.",
+    "check": "heuristic",
+    "source": "X:Graphite2026",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "informal.stock-phrases-hard",
+    "category": "outside-informal",
+    "name": "Content-marketing stock phrases (never in a partner letter)",
+    "description": "From the MIT-licensed FeedHive \"AI Slop Detector\" list reproduced on User:Guy Macon/AI Slop Detection (linked from the page's See also). Zero hits in the Nomad letters once \"look no further than\" (a human idiom Nomad uses once) is excluded.",
+    "patterns": [
+      "\\bin today['\\u2019]s (?:fast-paced|digital|ever-changing|rapidly changing)\\b",
+      "\\bin the digital age\\b",
+      "\\blet['\\u2019]s (?:dive in|get started|unpack|break (?:this|it) down)\\b",
+      "\\bwithout further ado\\b",
+      "\\bbuckle up\\b",
+      "\\blook no further\\b(?! than)",
+      "\\bunlock (?:the )?(?:full )?(?:power|potential) of\\b",
+      "\\bharness the (?:power|potential) of\\b",
+      "\\btake (?:it|this|your \\w+) to the next level\\b",
+      "\\bthe possibilities are endless\\b",
+      "\\bnavigat(?:e|ing) the complexities of\\b",
+      "\\bthe ins and outs of\\b",
+      "\\byou['\\u2019]ve come to the right place\\b",
+      "\\b(?:everything you need to know|the ultimate guide)\\b"
+    ],
+    "severity": "hard",
+    "applies_to_papers": true,
+    "fix": "Delete and start with the point.",
+    "check": "regex",
+    "source": "H:95-162; H:383-386",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "informal.stock-phrases-soft",
+    "category": "outside-informal",
+    "name": "Filler stock phrases",
+    "description": "It is worth noting (2 uses in the Nomad letters), at its core, at the end of the day (4 in Nomad), when it comes to (3 in Nomad), the truth is (3 in Nomad), here's the thing, let me be clear, the truth is, the reality is, the hard truth, only time will tell, now more than ever, in an era of, paradigm shift.",
+    "patterns": [
+      "\\b(?:it['\\u2019]s|it is) worth noting\\b",
+      "\\bat its core\\b",
+      "\\bat the end of the day\\b",
+      "\\bwhen it comes to\\b",
+      "\\bhere['\\u2019]s the (?:thing|deal|kicker)\\b",
+      "\\blet me be clear\\b",
+      "\\bthe (?:hard |uncomfortable )?(?:truth|reality) is\\b",
+      "\\bonly time will tell\\b",
+      "\\bnow more than ever\\b",
+      "\\bin an era of\\b",
+      "\\bparadigm shift\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Cut; start the sentence at the content.",
+    "check": "regex",
+    "source": "H:100-162",
+    "nomad_per_10k_words": 1.08
+  },
+  {
+    "id": "informal.sentence-templates",
+    "category": "outside-informal",
+    "name": "Rhetorical sentence templates",
+    "description": "Rhetorical question answered at once (\"Why does this matter? Because...\"), \"You might be wondering\", \"What nobody tells you\", \"This is where it gets interesting\", \"Imagine a world where\", \"Picture this\", \"Think of it as\", \"Or rather\", hedge stacks (\"may potentially\", \"could possibly\"), stated counts (\"Here are five lessons\").",
+    "patterns": [
+      "\\b(?:why|what|how) (?:does|did|is|was|do) (?:this|that|it) (?:matter|mean|work)\\?\\s+(?:because|it|simple|the answer)\\b",
+      "\\byou (?:might|may) be wondering\\b",
+      "\\bwhat (?:nobody|no one) tells you\\b",
+      "\\bthis is where (?:it|things) get(?:s)? (?:interesting|wild)\\b",
+      "\\bimagine a world (?:where|in which)\\b",
+      "\\bpicture this\\b",
+      "\\bthink of it as\\b",
+      "\\bor rather,",
+      "\\b(?:may|might) potentially\\b",
+      "\\bcould possibly\\b",
+      "\\bhere are (?:\\d+|two|three|four|five|six|seven|eight|nine|ten) (?:things|lessons|reasons|ways|takeaways|steps)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "State the answer as a plain sentence.",
+    "check": "regex",
+    "source": "H:164-254; tropes.fyi",
+    "nomad_per_10k_words": 0.18
+  },
+  {
+    "id": "informal.structure-and-rhythm",
+    "category": "outside-informal",
+    "name": "Structure tells: one-line paragraphs, fragments, mic-drop and recap endings",
+    "description": "Stacks of one-line paragraphs, fragment drumbeats (\"Code. Content. Customers.\"), repeated sentence starters, identical sentence shapes, recap endings, a final \"deep\" one-liner, headings over one or two sentences, summaries at every level, the same thesis restated many ways. Heuristic checks: share of one-sentence paragraphs, three or more consecutive sentences with the same first word, last sentence shorter than 8 words after a long section.",
+    "patterns": [],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Paragraphs of related sentences; end on the last concrete point.",
+    "check": "heuristic",
+    "source": "H:256-306; tropes.fyi",
+    "nomad_per_10k_words": 0
+  },
+  {
+    "id": "informal.imagery",
+    "category": "outside-informal",
+    "name": "Decorative imagery and invented concept labels",
+    "description": "Data that whispers, products that \"live\" somewhere, fuel/engine/springboard/north star/secret sauce decoration, and coined labels ending in paradox, trap, creep, divide, vacuum or inversion. Investment terms of art (value trap, flywheel, moat) are human and not matched.",
+    "patterns": [
+      "\\b(?:secret sauce|north star|springboard)\\b",
+      "\\bwhisper(?:s|ing)? (?:insights?|secrets?)\\b",
+      "\\bwhere (?:\\w+ ){0,3}(?:actually |really )lives\\b",
+      "\\bload-bearing\\b",
+      "\\bthe [\\w-]+ (?:paradox|creep|vacuum|inversion)\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Say the literal thing.",
+    "check": "regex",
+    "source": "H:308-334; tropes.fyi",
+    "nomad_per_10k_words": 0.09
+  },
+  {
+    "id": "informal.telling-not-showing",
+    "category": "outside-informal",
+    "name": "Labelled reactions: Interestingly, Surprisingly, Importantly",
+    "description": "Sentence openers that tell the reader how to feel about the next fact. The page lists transition words like Additionally, Consequently and Notably as only a weak tell in isolation.",
+    "patterns": [
+      "(?:^|[.!?][\"')\\u201D\\u2019]?\\s+|\\n\\s*)(?:interestingly|surprisingly|importantly|notably|crucially|remarkably),"
+    ],
+    "severity": "soft",
+    "applies_to_papers": true,
+    "fix": "Give the fact; let the reader be surprised.",
+    "check": "regex",
+    "source": "H:367-370; M:1334",
+    "nomad_per_10k_words": 0.18
+  },
+  {
+    "id": "informal.linkedin",
+    "category": "outside-informal",
+    "name": "LinkedIn slop",
+    "description": "Thrilled to announce, Read that again, Let that sink in, Agree?, Thoughts?, Unpopular opinion, no fluff, This might be controversial. Social-post specific.",
+    "patterns": [
+      "\\b(?:thrilled|excited|humbled) to (?:announce|share)\\b",
+      "\\b(?:read that again|let that sink in)\\b",
+      "\\bunpopular opinion\\b",
+      "\\bno fluff\\b",
+      "\\bthis might be controversial\\b"
+    ],
+    "severity": "soft",
+    "applies_to_papers": false,
+    "fix": "Not for papers.",
+    "check": "regex",
+    "source": "H:463-514",
+    "nomad_per_10k_words": 0
+  }
+]

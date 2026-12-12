@@ -1,0 +1,1358 @@
+{
+ "about": "Patterns for scripts/check.mjs. group: tell (signs of AI writing), house (plain house style), public (public-edition rules). level: hard fails a draft at one hit; soft counts toward the AI-tell density; weak is listed but not counted, because human writers use it too. nomadHits: hits in 112,000 words of the Nomad Investment Partnership letters (human text written before chatbots), used to calibrate the levels. A house profile can add its own items in its tells.json.",
+ "built": "2026-12-10",
+ "sources": {
+  "wikipedia": "Wikipedia: Signs of AI writing (WP:AISIGNS), revision 1390631252, plus linked pages, read 10 Dec 2026",
+  "house": "plain house-style rules bundled with the skill; a house profile adds its own"
+ },
+ "items": [
+  {
+   "id": "content.significance-legacy",
+   "level": "soft",
+   "group": "tell",
+   "label": "Undue emphasis on significance, legacy and broader trends",
+   "fix": "State the fact with its number, date or name and stop. If the significance matters to the argument, prove it with a figure, a comparison or a named source instead of announcing it.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:stands?|stood|serves?|served) as (?:a |an )?(?:enduring |lasting |powerful |vivid |living |clear )?(?:testament|reminder|symbol|beacon|cornerstone|bridge|focal point|catalyst)\\b",
+    "\\b(?:is|was|are|were|remains?) (?:a |an )(?:enduring |lasting |powerful |living |clear )?reminder (?:of|that)\\b",
+    "\\b(?:a |an |the )?(?:crucial|pivotal|vital|significant|key|central|instrumental|defining|seminal) (?:role|moment|turning point|juncture|milestone)\\b",
+    "\\b(?:underscor|highlight|emphasi[sz])(?:es|ed|ing|e|s)? (?:its|their|his|her|the|this|that)? ?(?:growing |enduring |continued |ongoing |broader |critical )?(?:importance|significance|relevance|centrality|legacy)\\b",
+    "\\breflect(?:s|ed|ing)? (?:the |a )?(?:broader|wider|larger|growing|ongoing|evolving|enduring)\\b",
+    "\\bsymboli[sz](?:es|ed|ing|e) (?:its|their|the|his|her)? ?(?:ongoing|enduring|lasting|continued)\\b",
+    "\\bsetting the stage for\\b",
+    "\\bmark(?:s|ed|ing)? (?:a|the|an) (?:pivotal|significant|key|major|new|turning|watershed|defining|historic|decisive|notable) (?:moment|shift|point|chapter|era|milestone|step|departure)\\b",
+    "\\brepresent(?:s|ed|ing)? (?:a |an )?(?:significant |major |fundamental |notable |broader |key )?(?:shift|departure|turning point|milestone)\\b",
+    "\\bkey turning point\\b",
+    "\\b(?:ever[- ])?evolving (?:landscape|world|environment|ecosystem)\\b",
+    "\\bindelible (?:mark|imprint)\\b",
+    "\\bdeeply (?:rooted|embedded|ingrained|intertwined)\\b",
+    "\\bforms? part of (?:the |a )?(?:wider|broader|larger)\\b",
+    "\\bdistinction is important because\\b",
+    "\\bpart of a (?:broader|wider|larger) (?:movement|trend|shift|effort|pattern|context|story|push)\\b",
+    "\\bsolidif(?:y|ies|ied|ying) (?:its|their|his|her) (?:role|position|status|place|reputation|standing)\\b",
+    "\\b(?:enduring|lasting|indelible) legacy\\b",
+    "\\btransformative (?:power|impact|role|force)\\b",
+    "\\bcontribut(?:es|ed|ing|e) to the (?:broader|wider|rich|ongoing|larger)\\b",
+    "\\bplay(?:s|ed|ing)? (?:a |an )?(?:crucial|pivotal|vital|key|significant|central|critical|instrumental) role\\b",
+    "\\bfocal point\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "content.shaped-discussions",
+   "level": "soft",
+   "group": "tell",
+   "label": "Claims that a topic shaped discussions or debates",
+   "fix": "Name who debated what, where and when, with a source. If there is no named debate, cut the sentence.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:has|have|had) (?:\\w+ )?(?:shaped|influenced|informed|fuel(?:l)?ed|sparked|prompted|generated|stimulated|reignited|ignited) (?:\\w+ ){0,3}(?:conversations?|discussions?|debates?|dialogues?|reflection|discourse)\\b",
+    "\\b(?:generat|spark|prompt|fuel|ignit|stimulat)(?:ed|ing|es|e|s)? (?:broader |wider |ongoing |public |renewed |policy |emerging )?(?:debates?|discussions?|conversations?|reflection) (?:about|on|over|regarding|around)\\b",
+    "\\braising (?:\\w+ )?questions about\\b",
+    "\\b(?:remain(?:s|ed)?|became) part of (?:the )?(?:ongoing |wider |broader )?(?:debates?|discussions?|conversations?)\\b",
+    "\\bcontributed to (?:wider|broader) (?:discussions?|debates?)\\b",
+    "\\bprompted broader reflection\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "content.notability-coverage",
+   "level": "soft",
+   "group": "tell",
+   "label": "Undue emphasis on media coverage and attribution",
+   "fix": "Use the coverage instead of listing it: say what the source reported, cite it once, and drop the catalogue of outlet names.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bindependent (?:coverage|media coverage|press coverage)\\b",
+    "\\b(?:local|regional|national|international|mainstream|major|prominent|leading|reputable|global) (?:media|news|press) (?:outlets?|coverage|networks?|publications?)\\b",
+    "\\b(?:music|business|tech|technology|trade|industry|fashion) (?:outlets|publications)\\b",
+    "\\b(?:has|have|had) been (?:extensively |widely |prominently )?(?:featured|profiled|covered|documented|spotlighted|mentioned|recognized) (?:in|by|across)\\b",
+    "\\b(?:featured|profiled|spotlighted) in\\b",
+    "\\b(?:and|among) other (?:prominent|major|leading|notable|national|international) (?:media )?(?:outlets|publications)\\b",
+    "\\bregional press coverage\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "content.identification-by-sources",
+   "level": "soft",
+   "group": "tell",
+   "label": "Undue emphasis on how primary or tertiary sources identify the subject",
+   "fix": "Lead with the fact and put the document in the citation: \"The company spent $X on advertising in 2025 (annual report, p. 54)\", not \"The company's annual report identifies its advertising spend as...\".",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:identif(?:y|ies|ied)|describes?|described|lists?|listed|records?|recorded) (?:him|her|them|it|the company|the firm|the group) as\\b",
+    "\\bwas identified (?:by|in) [^.]{1,80}? as\\b",
+    "\\b(?:profile|record|biography|website|filing|registry|curriculum vitae|listing|database) (?:also )?(?:lists|records|identifies|describes) (?:that |his |her |their |its |him |them )",
+    "\\baccording to (?:the |his |her |their |its )?(?:official |institutional |personal |professional )?(?:curriculum vitae|biography|profile|website|listing|registry entry)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "content.online-presence",
+   "level": "hard",
+   "group": "tell",
+   "label": "Maintains an active social media / digital presence",
+   "fix": "Give the number that matters (followers, engagement, share of the ad budget spent on digital) or cut it.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bmaintain(?:s|ed|ing)? (?:a |an )?(?:(?:active|strong|robust|significant|growing|vibrant|notable|consistent|large) )?(?:digital|online|social media|social-media|web|internet) presence\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "content.superficial-ing-analysis",
+   "level": "soft",
+   "group": "tell",
+   "label": "Superficial analysis in trailing -ing clauses",
+   "fix": "End the sentence at the fact. If the implication matters, give it its own sentence with the reason and the evidence: \"Sales rose 20%. Price did it, not volume.\"",
+   "source": "wikipedia",
+   "patterns": [
+    ",\\s+(?:thereby |thus |further |ultimately )?(?:highlighting|underscoring|emphasi[sz]ing|reflecting|symboli[sz]ing|showcasing|illustrating|demonstrating|signal(?:l)?ing|cementing|reinforcing|solidifying|ensuring|contributing to|fostering|cultivating|encompassing|enhancing|underpinning|embodying|evoking|confirming|paving the way|setting the stage|creating a|offering a|positioning (?:it|them|the))\\b",
+    "\\bvaluable insights?\\b",
+    "\\bresonat(?:e|es|ed|ing) (?:deeply |strongly )?with\\b"
+   ],
+   "nomadHits": 1
+  },
+  {
+   "id": "content.vague-connection",
+   "level": "soft",
+   "group": "tell",
+   "label": "Vague expression of connection or association",
+   "fix": "Say the actual relationship: \"was CEO of\", \"owns 12% of\", \"supplies\", \"competes with\". Keep \"associated with\" only for a measured correlation, and give the number.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bin (?:connection|association) (?:with|to)\\b",
+    "\\b(?:particularly|widely|closely|principally|primarily|strongly|chiefly|mainly) associated with\\b",
+    "\\b(?:became|has been|remains) (?:closely |widely |also )?(?:associated|connected) (?:with|to)\\b",
+    "\\bventured into\\b",
+    "\\bbegan (?:his|her|their|its) career as\\b"
+   ],
+   "nomadHits": 6
+  },
+  {
+   "id": "content.vague-attribution",
+   "level": "soft",
+   "group": "tell",
+   "label": "Vague attributions and overgeneralised opinions (weasel wording)",
+   "fix": "Name the source and the date, or cut the claim. If one analyst said it, write \"one analyst (Bernstein, March 2026)\", not \"analysts\".",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bindustry (?:reports|observers|experts|insiders|watchers)\\b",
+    "\\bobservers (?:have )?(?:cited|noted|argued|said|pointed out|suggested|described)\\b",
+    "\\b(?:some|many|several|most|other) (?:experts|critics|analysts|observers|commentators|scholars|researchers|economists) (?:argue|have argued|note|have noted|suggest|believe|contend|point out|warn|agree)\\b",
+    "\\bexperts (?:argue|agree|say|believe|suggest|warn)\\b",
+    "\\bseveral (?:sources|publications|outlets)\\b",
+    "\\b(?:described|treated|regarded|characteri[sz]ed) in (?:scholarship|the literature)\\b",
+    "\\bmodern (?:researchers|scholars|historians) (?:treat|view|regard|see|consider|describe)\\b",
+    "\\bwidely (?:believed|regarded|considered|acknowledged|recognized|interpreted)\\b",
+    "\\bstudies (?:show|suggest|have shown)\\b",
+    "\\bmany believe\\b"
+   ],
+   "nomadHits": 1
+  },
+  {
+   "id": "content.challenges-outlook-formula",
+   "level": "soft",
+   "group": "tell",
+   "label": "Outline-like conclusion about challenges and future prospects",
+   "fix": "Name the specific risk, its size, and what management or the partners will do about it. Close on what you will watch and the number that would change your mind, not on reassurance.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bdespite (?:its|their|these|this|the|such|his|her) [^.;]{1,80}?,? (?:\\w+ ){0,4}(?:faces?|faced|facing|encounters?|confronts?) (?:several |numerous |many |significant |a number of |new |various |ongoing |considerable )?(?:challenges|hurdles|obstacles)\\b",
+    "\\bdespite (?:these|those|such|the|its|their|ongoing) (?:challenges|obstacles|setbacks|hurdles|difficulties)\\b",
+    "\\b(?:faces?|facing|faced|presents?|presented|poses?) (?:several|numerous|many|significant|new|a number of|a range of|various|considerable) (?:challenges|hurdles|obstacles)\\b",
+    "\\b(?:challenges and (?:legacy|opportunities|future (?:directions|prospects|outlook))|future (?:outlook|directions))\\b",
+    "\\bcontinues? to (?:thrive|flourish)\\b",
+    "\\bin response to these challenges\\b",
+    "\\bthe future of [^.]{1,60}? lies in\\b",
+    "\\b(?:the )?(?:outlook|future) (?:remains|looks|appears) (?:bright|promising)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "content.x-and-y-headings",
+   "level": "soft",
+   "group": "tell",
+   "label": "\"Awards and recognition\" and other \"X and Y\" section headings",
+   "fix": "Use plain headings that say what the section shows (\"What the ad push costs\"). Mention an award only if it changes the analysis.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:awards and (?:recognition|honou?rs|accolades)|recognition and awards|legacy and impact|impact and legacy|reception and legacy|challenges and opportunities)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "language.ai-vocabulary-hard",
+   "level": "hard",
+   "group": "tell",
+   "label": "AI vocabulary, never-use tier",
+   "fix": "Plain word or, better, the fact: look at (delve), mix (tapestry), shows (testament, showcase), has (boasts), detailed or complicated (intricate), careful (meticulous), area (realm), lively or growing with a number (vibrant).",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bdelv(?:e|es|ed|ing)\\b",
+    "\\btapestr(?:y|ies)\\b",
+    "\\b(?:a|an) (?:true |real |lasting |enduring |powerful |living |clear |fitting )?testament\\b",
+    "\\bvibrant(?:ly)?\\b",
+    "\\bintricate(?:ly)?\\b",
+    "\\bmeticulous(?:ly|ness)?\\b",
+    "\\bshowcas(?:es|ed|ing)\\b",
+    "\\bto showcase\\b",
+    "\\bboast(?:s|ed|ing)? (?:a|an|the|over|more than|some|nearly|approximately|around|roughly|\\d)",
+    "\\bcommendabl[ey]\\b",
+    "\\brealms?\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "language.ai-vocabulary-hard.weak",
+   "level": "soft",
+   "group": "tell",
+   "label": "AI vocabulary, never-use tier (also common in human writing)",
+   "fix": "Plain word or, better, the fact: look at (delve), mix (tapestry), shows (testament, showcase), has (boasts), detailed or complicated (intricate), careful (meticulous), area (realm), lively or growing with a number (vibrant).",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bintricac(?:y|ies)\\b"
+   ],
+   "nomadHits": 1
+  },
+  {
+   "id": "language.ai-vocabulary-soft",
+   "level": "soft",
+   "group": "tell",
+   "label": "AI vocabulary, watch-the-density tier",
+   "fix": "Fine once in a long paper. Two or more in a paragraph reads machine-made: use the plain word or, better, the number (crucial: say what breaks without it; robust: name the test it passed; landscape: name the market and its players).",
+   "source": "wikipedia",
+   "patterns": [
+    "(?:^|[.!?][\"')\\u201D\\u2019]?\\s+|\\n\\s*)additionally,",
+    "\\balign(?:s|ing)? (?:closely |well |directly |perfectly )?with\\b",
+    "\\bbolster(?:s|ed|ing)?\\b",
+    "\\bcrucial(?:ly)?\\b",
+    "\\bdeep[- ]dives?\\b",
+    "\\bemphasi[sz]ing\\b",
+    "\\benduring\\b",
+    "\\benhanc(?:e|es|ed|ing|ement|ements)\\b",
+    "\\bfoster(?:s|ed|ing)?\\b",
+    "\\bgarner(?:s|ed|ing)?\\b",
+    "\\bhighlight(?:s|ed|ing)? (?:the|its|their|his|her|how|that|a|an)\\b",
+    "\\binterplay\\b",
+    "\\bkey (?:role|insights?|takeaways?|factors?|drivers?|turning point|highlights)\\b",
+    "\\b(?:ever-evolving |evolving |shifting |changing |broader |digital |regulatory |media )landscape\\b",
+    "\\bpivotal\\b",
+    "\\brobust(?:ly)?\\b",
+    "\\bunderscor(?:e|es|ed|ing)\\b"
+   ],
+   "nomadHits": 13
+  },
+  {
+   "id": "language.ai-vocabulary-soft.weak",
+   "level": "weak",
+   "group": "tell",
+   "label": "AI vocabulary, watch-the-density tier (also common in human writing)",
+   "fix": "Fine once in a long paper. Two or more in a paragraph reads machine-made: use the plain word or, better, the number (crucial: say what breaks without it; robust: name the test it passed; landscape: name the market and its players).",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bvaluable\\b"
+   ],
+   "nomadHits": 18
+  },
+  {
+   "id": "language.ai-vocabulary-2026",
+   "level": "soft",
+   "group": "tell",
+   "label": "AI vocabulary, mid-2026 GPT-6 era list",
+   "fix": "Same rule as other AI vocabulary. In investment prose watch \"quietly\" (quietly compounding) and \"steady\": replace with the number that shows it.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:clearer|dependable|echoed|multifaceted|universally)\\b",
+    "\\bprioriti[sz](?:e|es|ed|ing)\\b",
+    "\\bquietly\\b",
+    "\\bsteady\\b",
+    "\\bleverag(?:es|ing)\\b",
+    "\\b(?:to|can|could|will|should|would|we|they|it) leverage (?:its|their|the|our|this|that|these|existing)\\b",
+    "\\bwhy (?:this|it|that) matters\\b"
+   ],
+   "nomadHits": 8
+  },
+  {
+   "id": "language.grok-vocabulary",
+   "level": "soft",
+   "group": "tell",
+   "label": "Grok-style pseudo-scientific vocabulary",
+   "fix": "Use them only next to the data, test or number they describe.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:causal(?:ly)?|empirical(?:ly)?|correlat(?:e|es|ed|ing))\\b"
+   ],
+   "nomadHits": 7
+  },
+  {
+   "id": "language.copula-avoidance",
+   "level": "soft",
+   "group": "tell",
+   "label": "Avoiding plain \"is\", \"are\" and \"has\"",
+   "fix": "Write is, are or has: \"The gallery is the exhibition space\", \"the company has 40 ships\".",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:serves?|served|serving|stands?|stood|functions?|functioned|operates?|operated|acts?|acted) as (?:a|an|the)\\b",
+    "\\bholds? the distinction of\\b",
+    "\\bfeatures (?:a|an|over|more than|\\d)",
+    "\\brefers to (?:the|a|an)\\b"
+   ],
+   "nomadHits": 5
+  },
+  {
+   "id": "language.negative-parallelism-not-just",
+   "level": "soft",
+   "group": "tell",
+   "label": "Negative parallelism: \"not just X, but also Y\"",
+   "fix": "Make the positive claim once (\"The film adapts the legend to modern China\"). Use a contrast only when a reader really holds the first belief, and name who holds it.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bnot only\\b[^.!?;]{1,140}?\\bbut(?: also)?\\b",
+    "\\bnot just\\b[^.!?]{1,120}?\\b(?:but|it['\\u2019]s|it is|they['\\u2019]re|they are)\\b",
+    "\\b(?:isn['\\u2019]t|is not|wasn['\\u2019]t|was not|aren['\\u2019]t|are not|doesn['\\u2019]t|does not|don['\\u2019]t|do not) (?:just|merely) (?:about )?\\w+"
+   ],
+   "nomadHits": 10
+  },
+  {
+   "id": "language.negative-parallelism-not-x-but-y",
+   "level": "soft",
+   "group": "tell",
+   "label": "Negative parallelism: \"not X, but Y\" / \"it's not X, it's Y\"",
+   "fix": "Say what it is, with the evidence. Drop the straw man.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:isn['\\u2019]t|is not|wasn['\\u2019]t|was not|aren['\\u2019]t|are not)\\b[^.!?;]{1,60}?[,;:\\u2014\\u2013-]\\s*(?:it['\\u2019]s|it is|it was|they['\\u2019]re|they are|this is|that['\\u2019]s)\\b",
+    "\\b(?:is|are|was|were) not (?:a |an |the )?[\\w-]+(?: [\\w-]+){0,4},? but (?:a |an |the )[\\w-]+",
+    "\\b(?:it|this|that)(?:['\\u2019]s| is) not [^.!?]{1,60}[.!?]\\s+(?:it|this|that)(?:['\\u2019]s| is)\\b",
+    "\\bthe (?:real )?(?:question|problem|issue|point|story) (?:isn['\\u2019]t|is not|was not|wasn['\\u2019]t)\\b"
+   ],
+   "nomadHits": 8
+  },
+  {
+   "id": "language.negative-listing",
+   "level": "hard",
+   "group": "tell",
+   "label": "Negative listing: \"Not X, not Y, just Z\" / \"no X, no Y, just Z\"",
+   "fix": "One plain sentence with the reason: \"He is known for one viral incident and no body of work.\"",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bnot (?:a |an |the )?[\\w-]+(?: [\\w-]+){0,3}[,.;] not (?:a |an |the )?[\\w-]+(?: [\\w-]+){0,3}[,.;]",
+    "\\bno [\\w-]+(?: [\\w-]+){0,2}, no [\\w-]+(?: [\\w-]+){0,2},? (?:just|only)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "language.y-rather-than-x",
+   "level": "soft",
+   "group": "tell",
+   "label": "Reversed parallelism: \"Y rather than X\", \"instead, it is\"",
+   "fix": "Say what it is. Keep \"rather than\" for a real choice someone made, with the reason.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\brather than (?:solely|a replacement|introducing|being)\\b",
+    "(?:^|[.!?][\"')\\u201D\\u2019]?\\s+|\\n\\s*)instead,? (?:it|they|this) (?:is|are|acts|serves|functions)\\b",
+    "\\bless (?:like )?(?:a |an )?[\\w-]+(?: [\\w-]+)? and more (?:like )?(?:a |an )[\\w-]+"
+   ],
+   "nomadHits": 1
+  },
+  {
+   "id": "language.stiff-synonyms",
+   "level": "soft",
+   "group": "tell",
+   "label": "Stiff or euphemistic synonyms for plain verbs",
+   "fix": "Use the plain verb: use, move, write, die.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\butili[sz](?:e|es|ed|ing)\\b",
+    "\\brelocat(?:e|es|ed|ing)\\b",
+    "\\bauthored\\b",
+    "\\bpassed away\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "style.inline-header-list-plain",
+   "level": "soft",
+   "group": "tell",
+   "label": "Plain \"Label: text\" list items",
+   "fix": "Turn three thin bullets into one paragraph that says how the points connect.",
+   "source": "wikipedia",
+   "patterns": [
+    "(?:^|\\n)[ \\t]*(?:[-*+\\u2022\\u2013]|\\d{1,2}[.)])[ \\t]+[^:\\n*]{2,50}:[ \\t]+\\S"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "communication.chatbot-residue",
+   "level": "hard",
+   "group": "tell",
+   "label": "Collaborative communication left in the text",
+   "fix": "Cut every sentence that speaks to the person who asked for the text. A paper speaks to its reader.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bI hope (?:this|that|it) helps\\b",
+    "\\b(?:certainly|of course|absolutely|great question|sure thing)!",
+    "\\byou(?:['\\u2019]re| are) (?:absolutely|completely|totally|exactly) right\\b",
+    "\\bwould you like me to\\b",
+    "\\bis there anything else\\b",
+    "\\blet me know (?:if|whether|what|how|when)\\b",
+    "\\bmore detailed breakdown\\b",
+    "\\bhere(?:['\\u2019]s| is) (?:a|an|your|the) (?:polished|revised|updated|refined|improved|rewritten|shorter|longer|cleaner|tightened|final|suggested|sample|complete|detailed|wikipedia-style|draft) (?:\\w+ )?(?:version|draft|rewrite|summary|outline|article|letter|post|text|report|breakdown|overview|template)\\b",
+    "\\b(?:check|verify|confirm|double-check)\\b[^.!?]{0,80}\\bbefore (?:publishing|publication|submitting|submission|sending|posting|you (?:publish|submit|send|post))\\b",
+    "\\bfeel free to (?:ask|let me know)\\b",
+    "\\bif you(?:['\\u2019]d| would) like,? I (?:can|could)\\b",
+    "\\bI can (?:also )?(?:help you|guide you|draft|create|generate|turn this|format)\\b",
+    "\\bdelete this (?:section|note|line|paragraph) before\\b",
+    "\\b(?:a |an )?(?:wikipedia|nomad|buffett|berkshire)-style (?:article|draft|biography|letter|report|memo)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "communication.signposting",
+   "level": "soft",
+   "group": "tell",
+   "label": "Signposting what the text will discuss",
+   "fix": "Start with the first finding. A reader sees what the letter covers from the headings.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bin this (?:section|article|report|paper|letter|note|memo),? (?:we|I) (?:will|shall|would like to) (?:discuss|explore|examine|look at|delve|cover|outline|provide)\\b",
+    "\\bthis (?:section|report|paper|letter|note|memo) (?:will )?(?:explores?|examines?|delves?|aims? to|seeks? to|provides? an overview)\\b"
+   ],
+   "nomadHits": 1
+  },
+  {
+   "id": "communication.corrective-framing-2026",
+   "level": "soft",
+   "group": "tell",
+   "label": "Corrective framings and usage disclaimers (mid-2026 on)",
+   "fix": "Make the claim at the strength the evidence allows and say once what is unknown: \"The filing gives no split by campaign, so we estimate it from...\" Do not lecture the reader on how to read a source.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bshould (?:not )?be (?:treated|read|understood|seen|viewed|interpreted|presented|regarded|taken) as\\b",
+    "\\b(?:does|do|did) not (?:by itself |on its own |alone |in itself )?(?:establish|prove|demonstrate|confirm|imply)\\b",
+    "\\bshould be distinguished from\\b",
+    "\\bshould not be confused with\\b",
+    "\\brather than (?:as )?(?:a |an )?(?:definitive|verified|validated|established|confirmed|proven|conclusive|settled)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "communication.source-gap-disclaimer-hard",
+   "level": "hard",
+   "group": "tell",
+   "label": "Source-availability disclaimers in chatbot form (2024-2025)",
+   "fix": "Find the figure or say plainly that it is not published and what you used instead, with its source. Never speculate about what the missing fact \"likely\" is.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:in|from|within) the provided (?:sources|search results|documents|information|text|materials|context|files|data)\\b",
+    "\\b(?:in|from) the (?:available |provided )?search results\\b",
+    "\\bin readily available sources\\b",
+    "\\bI(?:['\\u2019]ve| have) inferred\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "communication.source-gap-disclaimer-soft",
+   "level": "soft",
+   "group": "tell",
+   "label": "Source-availability hedges (soft forms)",
+   "fix": "Say exactly what is not disclosed and by whom (\"The company does not split marketing spend by campaign in its annual report\").",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:while|although|though) (?:specific |detailed |precise |exact )?(?:details|information|data|figures|specifics) (?:about|on|regarding|of) [^,.;]{1,80}?(?:are|is|remain) (?:limited|scarce|sparse|not (?:widely |readily |publicly |extensively )?(?:available|documented|disclosed))\\b",
+    "\\b(?:in|from) the available (?:sources|information|documents|materials)\\b",
+    "\\bmy analysis is based on\\b",
+    "\\bbased on (?:the )?available information\\b",
+    "\\bnot (?:widely|extensively|readily|well) (?:documented|available|transcribed|reported)\\b",
+    "\\b(?:maintains|keeps) a low profile\\b",
+    "\\bkeeps? (?:his|her|their) personal (?:life|details|information) private\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "communication.didactic-disclaimer",
+   "level": "hard",
+   "group": "tell",
+   "label": "Didactic \"it is important to note\" disclaimers (2023-2024)",
+   "fix": "Cut the throat-clearing and state the point: not \"It is important to note that fees vary\", but \"Fees vary: 1.2% in X, 0.8% in Y.\"",
+   "source": "wikipedia",
+   "patterns": [
+    "\\balways (?:check|consult|verify)\\b[^.]{0,60}\\bbefore\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "communication.didactic-disclaimer.weak",
+   "level": "soft",
+   "group": "tell",
+   "label": "Didactic \"it is important to note\" disclaimers (2023-2024) (also common in human writing)",
+   "fix": "Cut the throat-clearing and state the point: not \"It is important to note that fees vary\", but \"Fees vary: 1.2% in X, 0.8% in Y.\"",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:it is|it['\\u2019]s) (?:important|crucial|essential|vital|critical) (?:to note|to remember|to consider|to recogni[sz]e|to differentiate|to keep in mind|to emphasi[sz]e)\\b"
+   ],
+   "nomadHits": 1
+  },
+  {
+   "id": "communication.didactic-soft",
+   "level": "soft",
+   "group": "tell",
+   "label": "Confusion-prevention asides",
+   "fix": "Define the term once where it first appears and move on.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bto (?:prevent|avoid) (?:any )?confusion\\b"
+   ],
+   "nomadHits": 1
+  },
+  {
+   "id": "communication.placeholders",
+   "level": "hard",
+   "group": "tell",
+   "label": "Unfilled templates and placeholders",
+   "fix": "Fill it in from a source, or turn it into a question for the partners. Never ship a bracket.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\[(?:your|insert|add|name of|link to|brief|describe|list of|specific|interesting|award|another|join|first name|last name|full name|social|fun|company name|date|year|founder|enter|client|recipient|article title|number|amount|statistic|placeholder|tbd|todo|tk|x+)\\b[^\\]\\n]{0,100}\\]",
+    "\\[(?:source|citation|ref|link|url)s?(?: needed| here| tbd| to come)?\\]",
+    "\\[(?:figure|chart|table|image|quote)s? (?:here|tbd|to come)\\]",
+    "\\((?:add|insert|paste|enter|include) [^)\\n]{0,60}?\\bhere\\)",
+    "\\((?:add|insert|paste|enter|include) your\\b[^)\\n]{0,60}\\)",
+    "\\(if available\\)",
+    "\\b(?:INSERT|PASTE|YOUR)_[A-Z0-9_]{2,}\\b",
+    "\\bSOURCE_(?:PUBLISHER|URL|TITLE)\\b",
+    "\\b(?:19|20)\\d\\d-(?:xx|\\d\\d)-xx\\b",
+    "\\bexample\\.(?:com|org)/[\\w/-]+",
+    "\\bx{2,}(?:[.,]x+)?\\s?%",
+    "<!--\\s*(?:add|insert|fill)\\b[^>]{0,80}-->",
+    "\\blorem ipsum\\b",
+    "\\b(?:TODO|TBD|FIXME)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "markup.chatbot-citation-artifacts",
+   "level": "hard",
+   "group": "tell",
+   "label": "Exposed chatbot citation and formatting internals",
+   "fix": "Remove, then verify every claim the marker was attached to: the text came straight from a chatbot.",
+   "source": "wikipedia",
+   "patterns": [
+    "contentReference\\s*\\[\\s*oaicite:\\s*\\d+\\s*\\]",
+    "\\boai(?:cite|_citation)\\b",
+    "\\b(?:cite)?turn\\d+(?:search|image|news|file|view|fetch|product|academia)\\d+\\b",
+    "attributableIndex",
+    "\\[cite:\\s*\\d+(?:\\s*,\\s*\\d+)*\\]",
+    "\\[span_\\d+\\]\\((?:start|end)_span\\)",
+    "<\\/?mark>",
+    "grok[-_](?:card|render_citation_card_json)",
+    "\\u3010\\d+\\u2020[^\\u3011]{0,20}\\u3011",
+    "\\[(?:attached_file|web):\\d+\\]",
+    "ppl-ai-file-upload",
+    ":::\\s*(?:writing|\\u00E9criture)\\s*\\{",
+    "\\bwriting\\{variant\\s*=",
+    "\\b[a-z]{3,40}\\+[1-9](?=[a-z]{2,}|\\s|[.,;)]|$)"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "citations.footnote-backlink-arrows",
+   "level": "hard",
+   "group": "tell",
+   "label": "Footnote back-link arrows and broken reference reuse",
+   "fix": "Rebuild footnotes in the paper's own citation style.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\u21A9"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "citations.utm-source",
+   "level": "hard",
+   "group": "tell",
+   "label": "Chatbot tracking parameters in URLs",
+   "fix": "Strip tracking parameters, open the source, and confirm it supports the sentence.",
+   "source": "wikipedia",
+   "patterns": [
+    "[?&]utm_source=(?:chatgpt\\.com|openai|copilot\\.com|perplexity(?:\\.ai)?|claude\\.ai|gemini(?:\\.google\\.com)?)\\b",
+    "[?&]referrer=grok\\.com\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "comments.letter-cliches",
+   "level": "hard",
+   "group": "tell",
+   "label": "Letterlike salutation and valediction cliches",
+   "fix": "Open with the result or the news and close with a plain sign-off.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bI hope (?:this|my) (?:message|email|e-mail|note|letter) finds you (?:well|in good health)\\b",
+    "\\bthank you for your time and consideration\\b",
+    "\\bplease do not hesitate to (?:reach out|contact)\\b",
+    "\\bI appreciate your time and attention\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "comments.formal-letter-openers",
+   "level": "soft",
+   "group": "tell",
+   "label": "Formal openers: \"I am writing to\", \"Dear Sir/Madam\"",
+   "fix": "Start with the point.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bI am writing to (?:request|inform|express|ask|follow up|share|respectfully)\\b",
+    "\\bdear (?:sir|madam|sir\\/madam|sir or madam|editors?|hiring manager)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "comments.assurance-and-intent",
+   "level": "soft",
+   "group": "tell",
+   "label": "Assurances of commitment, intent and diligence",
+   "fix": "Show the commitment with an action, a number or a date; drop statements about intent.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bI assure you\\b",
+    "\\b(?:my|our) (?:intention|intent|aim|goal|purpose) (?:is|was) not to\\b",
+    "\\b(?:I am|I['\\u2019]m|we are|we['\\u2019]re|I remain|we remain) (?:fully |deeply |firmly |strongly )?committed to\\b",
+    "\\b(?:going|moving) forward,? (?:I|we) will\\b",
+    "\\bmy (?:aim|goal|intent(?:ion)?) (?:is|was) to\\b",
+    "\\bI have taken the time to\\b",
+    "\\baligns? with (?:wikipedia['\\u2019]s|our|the firm['\\u2019]s|the company['\\u2019]s) (?:goals|mission|values|guidelines|standards)\\b",
+    "\\bI (?:have )?carefully reviewed\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "comments.feedback-requests",
+   "level": "soft",
+   "group": "tell",
+   "label": "Stock requests for feedback or review",
+   "fix": "Ask a specific question or none.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bif (?:there are|you have) any (?:specific )?(?:concerns|areas|issues|passages|sections)\\b",
+    "\\bI (?:would appreciate|welcome|look forward to) (?:any )?(?:additional |further )?(?:feedback|guidance|input|suggestions|contributions)\\b",
+    "\\b(?:can|could|would) an? (?:experienced|independent|uninvolved|neutral) (?:editor|administrator|reviewer)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "comments.stock-phrases",
+   "level": "soft",
+   "group": "tell",
+   "label": "Comment stock phrases: to clarify, concrete, happy to, respectfully, I understand",
+   "fix": "Say the thing directly.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:happy|glad) to help\\b",
+    "\\bfeel free to (?!ask\\b|let me know\\b)",
+    "(?:^|[.!?][\"')\\u201D\\u2019]?\\s+|\\n\\s*)(?:just )?to clarify,",
+    "\\bconcrete (?:evidence|examples?|proof)\\b",
+    "\\bI(?:['\\u2019]m| am| would be| will be|['\\u2019]d be) happy to\\b",
+    "\\bI respectfully (?:request|contest|disagree|submit|ask)\\b",
+    "\\bI (?:fully |completely )?understand (?:the importance of|your concerns?|that \\w+ has (?:strict|clear))\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "comments.a-particularly-b",
+   "level": "soft",
+   "group": "tell",
+   "label": "\"A, particularly B\" constructions",
+   "fix": "Name the specific item directly.",
+   "source": "wikipedia",
+   "patterns": [
+    ", particularly (?:the |those |regarding |in |on |with )?\\w+"
+   ],
+   "nomadHits": 1
+  },
+  {
+   "id": "comments.apologies",
+   "level": "soft",
+   "group": "tell",
+   "label": "Half-hearted apologies for \"any\" problems",
+   "fix": "Name the error, its cost and what changes: \"We overpaid for X. It cost the fund 1.2%. We now cap position size at entry.\"",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bI apologi[sz]e for any\\b",
+    "\\bany (?:inconvenience|confusion|disruption|violations?) (?:this|I|that|it|we) (?:may|might) have (?:caused|committed)\\b",
+    "\\bcould be (?:interpreted|perceived) as\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "comments.chat-log-paste",
+   "level": "hard",
+   "group": "tell",
+   "label": "Pasted chat logs",
+   "fix": "Remove; rewrite from the sources.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:you said|chatgpt said|claude said|gemini said|copilot said):"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "comments.claude-self-description",
+   "level": "soft",
+   "group": "tell",
+   "label": "\"Claude (Anthropic)\" self-description",
+   "fix": "Use the house disclosure wording only.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bClaude \\(Anthropic(?:['\\u2019]s AI assistant)?\\)",
+    "\\bAnthropic['\\u2019]s AI assistant\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "comments.subject-lines",
+   "level": "soft",
+   "group": "tell",
+   "label": "Email subject lines pasted into text",
+   "fix": "Remove the subject line from the body.",
+   "source": "wikipedia",
+   "patterns": [
+    "(?:^|\\n)[ \\t]*subject:[ \\t]+\\S"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "edit-summaries.canned-assurance",
+   "level": "soft",
+   "group": "tell",
+   "label": "Process narration: assurances of clarity, flow, tone and compliance",
+   "fix": "Never describe the editing inside the paper. A cover note says what changed in plain words: \"Cut the history section; added Q3 numbers.\"",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:ensur(?:ed|ing|es)|to ensure) (?:that )?(?:the )?(?:\\w+ ){0,3}(?:adheres?|complies|aligns|conforms) (?:to|with)\\b",
+    "\\b(?:refined|enhanced|enriched|streamlined|improved|tightened|polished) (?:the )?(?:\\w+ )?(?:for )?(?:clarity|flow|readability|coherence)\\b",
+    "\\b(?:for|to improve|improving|improved) (?:clarity|readability|flow)(?:,? (?:and )?(?:clarity|flow|readability|neutrality|consistency|concision|tone))+\\b",
+    "\\b(?:a |more )?(?:neutral|encyclopedic),? (?:and )?(?:balanced )?tone\\b",
+    "\\bin (?:compliance|accordance) with (?:the )?(?:\\w+ ){0,2}(?:guidelines|standards|style guide|manual of style|policies)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "edit-summaries.preserved-retained",
+   "level": "soft",
+   "group": "tell",
+   "label": "Mentions of what was preserved, retained or avoided",
+   "fix": "Say only what changed.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bwhile (?:preserving|retaining|maintaining|keeping) (?:the )?(?:original|existing|core|key|overall|underlying)\\b",
+    "\\b(?:preserved|retained) (?:the )?(?:original|existing|references|categories|structure|meaning|wording|voice)\\b",
+    "\\b(?:avoided|avoiding) (?:any )?(?:promotional|speculative|unsourced|editoriali[sz]ing)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "edit-summaries.citation-emphasis",
+   "level": "soft",
+   "group": "tell",
+   "label": "Overemphasis on sources being reliable and verified",
+   "fix": "Show the sources (a Sources section with named, dated documents) instead of asserting they are reliable.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\badded (?:sourced|verified|cited|referenced) (?:information|content|details|section|material|infobox)\\b",
+    "\\b(?:with|from|using|citing) (?:independent|reliable|secondary|third-party|peer-reviewed|reputable)(?:,? (?:and )?(?:independent|reliable|secondary|third-party|peer-reviewed|reputable))* sources\\b",
+    "\\b(?:improved|strengthened|enhanced) (?:the )?(?:sourcing|attribution|citations)\\b",
+    "\\ball (?:claims|figures|facts|numbers|sources) (?:are |have been )?(?:verified|sourced|credible|fact-checked)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "historical.promotional-hard",
+   "level": "hard",
+   "group": "tell",
+   "label": "Travel-brochure promotional language (2023-2025)",
+   "fix": "Replace the adjective with the fact that earned it.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bnestled\\b",
+    "\\bin the heart of\\b",
+    "\\bbreathtaking(?:ly)?\\b",
+    "\\bnatural beauty\\b",
+    "\\bdiverse array\\b",
+    "\\bcaptivat(?:es|ing|ed)\\b",
+    "\\bfascinating glimpse\\b",
+    "\\bworth visiting\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "historical.promotional-soft",
+   "level": "soft",
+   "group": "tell",
+   "label": "Promotional language, softer words (2023-2025)",
+   "fix": "Replace praise with the number or event behind it.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\brich (?:cultural |natural |architectural )?(?:heritage|history|tradition)\\b",
+    "\\bprofound(?:ly)?\\b",
+    "\\bexemplif(?:y|ies|ied|ying)\\b",
+    "\\bcommitment to\\b",
+    "\\bgroundbreaking\\b",
+    "\\brenowned\\b",
+    "\\bseamless(?:ly)?\\b",
+    "\\bcutting[- ]edge\\b",
+    "\\bstate[- ]of[- ]the[- ]art\\b",
+    "\\bbest[- ]in[- ]class\\b",
+    "\\bgame[- ]chang(?:er|ers|ing)\\b",
+    "\\bthought leader(?:ship|s)?\\b",
+    "\\baward[- ]winning\\b"
+   ],
+   "nomadHits": 2
+  },
+  {
+   "id": "historical.knowledge-cutoff",
+   "level": "hard",
+   "group": "tell",
+   "label": "Knowledge-cutoff statements (2022-2023)",
+   "fix": "Check the fact and date it.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bas of my (?:last|latest|most recent) (?:knowledge |training )?(?:update|cut-?off|training)\\b",
+    "\\bup to my (?:last|latest) (?:training|knowledge) (?:update|cut-?off)\\b",
+    "\\bmy (?:knowledge|training) cut-?off\\b",
+    "\\bI (?:don['\\u2019]t|do not) have (?:access to )?(?:real-time|current|up-to-date|live) (?:information|data)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "historical.section-summaries",
+   "level": "soft",
+   "group": "tell",
+   "label": "Summary sentences and \"Conclusion\" sections",
+   "fix": "End on the last new point or the next action. The reader was just there.",
+   "source": "wikipedia",
+   "patterns": [
+    "(?:^|[.!?][\"')\\u201D\\u2019]?\\s+|\\n\\s*)(?:in summary|in conclusion|to sum up|to summari[sz]e|all in all|in essence|to recap|in closing)[,:]",
+    "(?:^|[.!?][\"')\\u201D\\u2019]?\\s+|\\n\\s*)overall,",
+    "(?:^|\\n)[ \\t]*#*[ \\t]*conclusions?:?[ \\t]*(?=\\n|$)"
+   ],
+   "nomadHits": 1
+  },
+  {
+   "id": "historical.prompt-refusal",
+   "level": "hard",
+   "group": "tell",
+   "label": "Prompt refusals and AI self-reference",
+   "fix": "Delete.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bas an AI(?: language)?(?: model| assistant)?,? (?:I|my)\\b",
+    "\\bas a (?:large )?language model,? (?:I|my)\\b",
+    "\\bI cannot (?:offer|provide|give) (?:medical|legal|financial|investment|personal) advice\\b",
+    "\\bI(?:['\\u2019]m| am) (?:sorry|unable)(?:,? but|,) I (?:can['\\u2019]t|cannot)\\b",
+    "\\bI (?:can['\\u2019]t|cannot) (?:directly )?(?:browse|access the internet|add content)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "outside.excess-vocabulary-extra",
+   "level": "soft",
+   "group": "tell",
+   "label": "Excess words from PubMed studies not on the page list",
+   "fix": "Plain words; in investment prose \"surpass\" usually wants the number.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:comprehending|surpass(?:es|ing)|advancements)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "outside.peer-review-adjectives",
+   "level": "soft",
+   "group": "tell",
+   "label": "Peer-review adjectives (Liang et al. 2024)",
+   "fix": "Say what is new and how much better, with the number.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:innovative|versatile|noteworthy)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "outside.reinhart-signature-words",
+   "level": "soft",
+   "group": "tell",
+   "label": "Model signature words (camaraderie, palpable, unease)",
+   "fix": "Plain words with a fact behind them.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:camaraderie|palpable|unease)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "outside.graphite-gpt6-frames-hard",
+   "level": "hard",
+   "group": "tell",
+   "label": "Phrases newer AI models overuse (Graphite study, 2026), strong form",
+   "fix": "State the claim and its evidence directly; no \"why it matters\" scaffolding.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bthe [\\w-]+ is not simply\\b",
+    "\\bdistinction matters\\b",
+    "\\bmatters because\\b",
+    "\\brather than relying (?:on|upon)\\b",
+    "\\banother dimension\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "outside.graphite-gpt6-soft",
+   "level": "soft",
+   "group": "tell",
+   "label": "Phrases newer AI models overuse (Graphite study, 2026)",
+   "fix": "Use the plain verb and the number.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bdependable\\b",
+    "\\btogether,? these\\b",
+    "\\bwithout (?:requiring|losing|sacrificing)\\b",
+    "\\bnot simply\\b",
+    "\\b(?:may|can) provide\\b"
+   ],
+   "nomadHits": 3
+  },
+  {
+   "id": "outside.graphite-claude-frames-hard",
+   "level": "hard",
+   "group": "tell",
+   "label": "Phrases newer AI models overuse (Graphite study, 2026), strong form",
+   "fix": "Say what it is, with the evidence.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\brather than merely\\b",
+    "\\bless like (?:a |an )?[\\w-]+(?: [\\w-]+)? and more like\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "outside.graphite-claude-soft",
+   "level": "soft",
+   "group": "tell",
+   "label": "Phrases newer AI models overuse (Graphite study, 2026)",
+   "fix": "Plain words; one emphasis word per page at most.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bdeliberate(?:ly)?\\b",
+    "\\b(?:a |more |is |was )measured (?:approach|pace|response|way|tone|view)\\b",
+    "\\bwhat comes next\\b",
+    "\\blooking ahead,? (?:the|we|our)\\b",
+    "\\brather than simply\\b",
+    "\\bmatters more than\\b",
+    "\\bwithout compromising\\b",
+    "\\bis genuinely\\b",
+    "\\b(?:every single|enormously|single most|arguably the most)\\b"
+   ],
+   "nomadHits": 9
+  },
+  {
+   "id": "outside.graphite-gemini",
+   "level": "soft",
+   "group": "tell",
+   "label": "Phrases newer AI models overuse (Graphite study, 2026)",
+   "fix": "Cut intensifiers; give the measurement.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:incredibly|immense(?:ly)?|remarkabl[ey])\\b",
+    "(?:^|[.!?][\"')\\u201D\\u2019]?\\s+|\\n\\s*)(?:furthermore|ultimately),? (?:the|this)\\b",
+    "\\babsolutely essential\\b"
+   ],
+   "nomadHits": 3
+  },
+  {
+   "id": "informal.stock-phrases-hard",
+   "level": "hard",
+   "group": "tell",
+   "label": "Content-marketing stock phrases (never in a partner letter)",
+   "fix": "Delete and start with the point.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\bin today['\\u2019]s (?:fast-paced|digital|ever-changing|rapidly changing)\\b",
+    "\\bin the digital age\\b",
+    "\\blet['\\u2019]s (?:dive in|get started|unpack|break (?:this|it) down)\\b",
+    "\\bwithout further ado\\b",
+    "\\bbuckle up\\b",
+    "\\blook no further\\b(?! than)",
+    "\\bunlock (?:the )?(?:full )?(?:power|potential) of\\b",
+    "\\bharness the (?:power|potential) of\\b",
+    "\\btake (?:it|this|your \\w+) to the next level\\b",
+    "\\bthe possibilities are endless\\b",
+    "\\bnavigat(?:e|ing) the complexities of\\b",
+    "\\bthe ins and outs of\\b",
+    "\\byou['\\u2019]ve come to the right place\\b",
+    "\\b(?:everything you need to know|the ultimate guide)\\b"
+   ],
+   "nomadHits": 0
+  },
+  {
+   "id": "informal.stock-phrases-soft",
+   "level": "soft",
+   "group": "tell",
+   "label": "Filler stock phrases",
+   "fix": "Cut; start the sentence at the content.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:it['\\u2019]s|it is) worth noting\\b",
+    "\\bat its core\\b",
+    "\\bat the end of the day\\b",
+    "\\bwhen it comes to\\b",
+    "\\bhere['\\u2019]s the (?:thing|deal|kicker)\\b",
+    "\\blet me be clear\\b",
+    "\\bthe (?:hard |uncomfortable )?(?:truth|reality) is\\b",
+    "\\bonly time will tell\\b",
+    "\\bnow more than ever\\b",
+    "\\bin an era of\\b",
+    "\\bparadigm shift\\b"
+   ],
+   "nomadHits": 12
+  },
+  {
+   "id": "informal.sentence-templates",
+   "level": "soft",
+   "group": "tell",
+   "label": "Rhetorical sentence templates",
+   "fix": "State the answer as a plain sentence.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:why|what|how) (?:does|did|is|was|do) (?:this|that|it) (?:matter|mean|work)\\?\\s+(?:because|it|simple|the answer)\\b",
+    "\\byou (?:might|may) be wondering\\b",
+    "\\bwhat (?:nobody|no one) tells you\\b",
+    "\\bthis is where (?:it|things) get(?:s)? (?:interesting|wild)\\b",
+    "\\bimagine a world (?:where|in which)\\b",
+    "\\bpicture this\\b",
+    "\\bthink of it as\\b",
+    "\\bor rather,",
+    "\\b(?:may|might) potentially\\b",
+    "\\bcould possibly\\b",
+    "\\bhere are (?:\\d+|two|three|four|five|six|seven|eight|nine|ten) (?:things|lessons|reasons|ways|takeaways|steps)\\b"
+   ],
+   "nomadHits": 2
+  },
+  {
+   "id": "informal.imagery",
+   "level": "soft",
+   "group": "tell",
+   "label": "Decorative imagery and invented concept labels",
+   "fix": "Say the literal thing.",
+   "source": "wikipedia",
+   "patterns": [
+    "\\b(?:secret sauce|north star|springboard)\\b",
+    "\\bwhisper(?:s|ing)? (?:insights?|secrets?)\\b",
+    "\\bwhere (?:\\w+ ){0,3}(?:actually |really )lives\\b",
+    "\\bload-bearing\\b",
+    "\\bthe [\\w-]+ (?:paradox|creep|vacuum|inversion)\\b"
+   ],
+   "nomadHits": 1
+  },
+  {
+   "id": "informal.telling-not-showing",
+   "level": "soft",
+   "group": "tell",
+   "label": "Labelled reactions: Interestingly, Surprisingly, Importantly",
+   "fix": "Give the fact; let the reader be surprised.",
+   "source": "wikipedia",
+   "patterns": [
+    "(?:^|[.!?][\"')\\u201D\\u2019]?\\s+|\\n\\s*)(?:interestingly|surprisingly|importantly|notably|crucially|remarkably),"
+   ],
+   "nomadHits": 2
+  },
+  {
+   "id": "summary-opener",
+   "group": "tell",
+   "level": "hard",
+   "label": "summary opener (In conclusion, In summary, To sum up)",
+   "patterns": [
+    "(?:^|[.!?]\\s+)(?:In conclusion|In summary|To sum up|To summari[sz]e)[,:]"
+   ],
+   "fix": "End on the last real point. A paper that has said it does not need to say it again.",
+   "source": "house",
+   "nomadHits": 0
+  },
+  {
+   "id": "here-is-why",
+   "group": "tell",
+   "level": "hard",
+   "label": "announcer phrase (Here’s why, Let’s dive in, Let that sink in)",
+   "patterns": [
+    "\\bhere(?:'|’)?s why\\b",
+    "\\bhere is why\\b",
+    "\\blet(?:'|’)?s (?:dive|delve|unpack|take a (?:closer|deeper) look)\\b",
+    "\\blet that sink in\\b"
+   ],
+   "fix": "Say the reason itself.",
+   "source": "house",
+   "nomadHits": 0
+  },
+  {
+   "id": "signposting",
+   "group": "tell",
+   "level": "soft",
+   "label": "signposting what the paper will do",
+   "patterns": [
+    "\\bthis (?:paper|note|letter|report|article) (?:explores|examines|aims to|seeks to|will (?:explore|examine|look at|discuss|show))\\b",
+    "\\bin this (?:paper|note|letter|report),? (?:we|I) (?:aim to|explore|examine|look at)\\b"
+   ],
+   "fix": "Do it instead of announcing it. The In brief already says what the paper finds.",
+   "source": "house",
+   "nomadHits": 0
+  },
+  {
+   "id": "connector-openers",
+   "group": "tell",
+   "level": "soft",
+   "label": "stacked connector at the start of a sentence",
+   "patterns": [
+    "(?:^|[.!?]\\s+)(?:Moreover|Furthermore|In addition|What(?:'|’)?s more|On top of that|That being said|With that in mind|Importantly|Notably|Crucially|Interestingly),"
+   ],
+   "fix": "Cut it. The order of the sentences carries the logic.",
+   "source": "house",
+   "nomadHits": 13
+  },
+  {
+   "id": "false-range",
+   "group": "tell",
+   "level": "soft",
+   "label": "false range (\"from X to Y\" listing loose examples)",
+   "patterns": [
+    "\\bfrom (?:the )?[a-z]+(?: [a-z]+)? to (?:the )?[a-z]+(?: [a-z]+)?, (?:and )?(?:from|to)\\b"
+   ],
+   "fix": "Name the two or three things that matter, with numbers.",
+   "source": "house",
+   "nomadHits": 0
+  },
+  {
+   "id": "em-dash",
+   "group": "house",
+   "level": "hard",
+   "label": "em dash or dash-like en dash",
+   "patterns": [
+    "—",
+    " – ",
+    " -- "
+   ],
+   "fix": "Use a full stop, a comma or brackets. Do not swap every dash for a full stop: choppy rhythm is a sign too.",
+   "source": "house"
+  },
+  {
+   "id": "en-dash-range",
+   "group": "house",
+   "level": "soft",
+   "label": "en dash in a range",
+   "patterns": [
+    "\\d–\\d"
+   ],
+   "fix": "Write ranges with \"to\": 2026 to 2028.",
+   "source": "house"
+  },
+  {
+   "id": "arrows",
+   "group": "house",
+   "level": "hard",
+   "label": "arrow used as shorthand",
+   "patterns": [
+    "→",
+    "⇒",
+    "➔",
+    " -> ",
+    " => "
+   ],
+   "fix": "Write the step as a sentence: higher rates bring more orders, which bring more ships.",
+   "source": "house"
+  },
+  {
+   "id": "hashtag",
+   "group": "house",
+   "level": "hard",
+   "label": "hashtag",
+   "patterns": [
+    "(?:^|\\s)#[A-Za-z][A-Za-z0-9_]+"
+   ],
+   "fix": "Remove.",
+   "source": "house"
+  },
+  {
+   "id": "credential-opener",
+   "group": "house",
+   "level": "soft",
+   "label": "\"As X investors, we...\" opener",
+   "patterns": [
+    "\\bas (?:a |an )?(?:long-term |value |cycle |patient )?(?:investors?|owners?|analysts?|investment company),? we\\b"
+   ],
+   "fix": "Start with the point.",
+   "source": "house"
+  },
+  {
+   "id": "reader-prompt",
+   "group": "house",
+   "level": "soft",
+   "label": "call to action or reader prompt",
+   "patterns": [
+    "\\byour turn\\b",
+    "\\bwhat do you think\\?",
+    "\\bthoughts\\?",
+    "\\bagree\\?",
+    "\\bshare your\\b"
+   ],
+   "fix": "Cut it. Papers end on the last real point or the signposts.",
+   "source": "house"
+  },
+  {
+   "id": "watching-closer",
+   "group": "house",
+   "level": "soft",
+   "label": "template closer (\"we are watching\", \"stay tuned\")",
+   "patterns": [
+    "\\bwe are (?:closely )?watching\\b",
+    "\\bwe(?:'|’)?ll be watching\\b",
+    "\\bwe will be watching\\b",
+    "\\bstay tuned\\b",
+    "\\bwatch this space\\b",
+    "\\bremains to be seen\\b"
+   ],
+   "fix": "Close with dated signposts under \"What would change our view\".",
+   "source": "house"
+  },
+  {
+   "id": "hype",
+   "group": "house",
+   "level": "soft",
+   "label": "hype or advice word",
+   "patterns": [
+    "\\b(?:massive|huge|incredible|insane|clearly|obviously|guaranteed|no-brainer|skyrocket(?:s|ed|ing)?|soar(?:s|ed|ing)?|explod(?:e|es|ed|ing)|alpha|stocks to buy|must-own|top picks?)\\b"
+   ],
+   "fix": "Give the number instead.",
+   "source": "house"
+  },
+  {
+   "id": "empty-praise",
+   "group": "house",
+   "level": "soft",
+   "label": "empty praise word (house list)",
+   "patterns": [
+    "\\b(?:strong|strongly|compelling|unique|world-class)\\b"
+   ],
+   "fix": "Say what is strong: the number, the period, the comparison.",
+   "source": "house"
+  },
+  {
+   "id": "exclaim",
+   "group": "house",
+   "level": "soft",
+   "label": "exclamation mark",
+   "patterns": [
+    "[A-Za-z0-9)]!(?:\\s|$)"
+   ],
+   "fix": "Remove. At most one in a long letter.",
+   "source": "house"
+  },
+  {
+   "id": "symbols",
+   "group": "house",
+   "level": "soft",
+   "label": "symbol used for a word (\"&\", \"and/or\")",
+   "patterns": [
+    " & (?=[a-z])",
+    "\\b[a-z]{3,}/[a-z]{3,}\\b(?![./])"
+   ],
+   "fix": "Write the word: and, or, to.",
+   "source": "house"
+  },
+  {
+   "id": "decimal-comma",
+   "group": "house",
+   "level": "soft",
+   "label": "decimal comma",
+   "patterns": [
+    "\\b\\d+,\\d{1,2}\\b(?![\\d,])"
+   ],
+   "fix": "Use a decimal point: 4.1 per cent.",
+   "source": "house"
+  },
+  {
+   "id": "per-cent",
+   "group": "house",
+   "level": "soft",
+   "label": "\"percent\" (house style is \"per cent\")",
+   "patterns": [
+    "\\bpercent\\b"
+   ],
+   "fix": "Write \"per cent\" in prose; \"%\" is fine in tables.",
+   "source": "house"
+  },
+  {
+   "id": "us-spelling",
+   "group": "house",
+   "level": "soft",
+   "label": "US spelling (house style is British)",
+   "patterns": [
+    "\\b(?:color(?:s|ed|ful)?|favor(?:s|ed|ite|able)?|behavior(?:s|al)?|honor(?:s|ed)?|neighbor(?:s|ing|hood)?|harbor(?:s)?|humor|labor|rumor(?:s)?|endeavor(?:s)?|center(?:s|ed)?|fiber(?:s)?|theater|liter(?:s)?|defense|offense|catalog|dialog|gray|aluminum|jewelry|traveled|traveling|canceled|labeled|fueled|signaled|totaled|leveled|modeled|modeling|counseled|fulfill|enroll|skillful|installment)\\b",
+    "\\b(?:analyz|paralyz|catalyz)(?:e|es|ed|ing)\\b"
+   ],
+   "fix": "British spelling: colour, favour, centre, analyse, organise.",
+   "source": "house"
+  },
+  {
+   "id": "unresolved-marker",
+   "group": "house",
+   "level": "hard",
+   "label": "unresolved [check: ...] marker or placeholder",
+   "patterns": [
+    "\\[check:[^\\]]*\\]",
+    "\\[(?:insert|tbd|todo|source\\?|number\\?)[^\\]]*\\]",
+    "\\bTODO\\b",
+    "\\bXX(?:\\.X)?\\s?(?:%|per cent)"
+   ],
+   "fix": "Resolve it with the partners, or move it to the questions list.",
+   "source": "house"
+  },
+  {
+   "id": "buy-sell",
+   "group": "public",
+   "level": "soft",
+   "label": "buy, sell or valuation word (MAR art. 20 in public)",
+   "patterns": [
+    "\\b(?:buy|buying|sell|selling|overweight|underweight|undervalued|overvalued|cheap|expensive|price target|target price|upside|downside|re-?rating|times earnings|discount to (?:its|their|the) (?:value|worth|net asset)|attractively valued)\\b"
+   ],
+   "fix": "Public pieces carry no view on any share, stated or implied. Keep the idea, drop the trade.",
+   "source": "house"
+  },
+  {
+   "id": "trade-report",
+   "group": "public",
+   "level": "hard",
+   "label": "reports a trade in public",
+   "patterns": [
+    "\\bwe (?:bought|sold|added to|trimmed|exited|took a (?:small )?(?:first )?position|built a position|increased our (?:stake|position|holding)|reduced our (?:stake|position|holding))\\b",
+    "\\b(?:the partners) (?:bought|sold|added to|trimmed|exited)\\b"
+   ],
+   "fix": "Public pieces never report trades or timing. Describe the idea or the rule that changed.",
+   "source": "house"
+  },
+  {
+   "id": "holding-claim",
+   "group": "public",
+   "level": "soft",
+   "label": "present-tense holding claim in public",
+   "patterns": [
+    "\\bwe (?:own|hold) (?:shares in|a stake in|two|three|four|five|\\d)\\b",
+    "\\bour (?:largest|biggest|top) (?:holding|position|weight)s?\\b"
+   ],
+   "fix": "Public pieces say what kind of business the firm invests in, not what it holds.",
+   "source": "house"
+  }
+ ]
+}
