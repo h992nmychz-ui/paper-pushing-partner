@@ -11,7 +11,7 @@ Before the AI writes a letter, the partners answer a short list of questions. Ei
 
 ## What do the best partner letters hold?
 
-The Nomad Investment Partnership letters are our model. Read across thirteen years, they keep doing the same few things.
+The Nomad letters are our model. Read across thirteen years, they keep doing the same few things.
 
 - They open with the result against the index, then a plain table.
 - They show where the money is. The early letters drew it as a simple pie, by region and by industry. Later letters gave the spread by kind of business in a few lines.
