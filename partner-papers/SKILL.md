@@ -1,12 +1,12 @@
 ---
 name: partner-papers
-description: Writes an investment firm's papers and letters bottom line first, in the candid owner's voice of the Nomad letters, in short sentences, free of the signs of AI writing, and checked against the firm's own house and compliance rules. Use it whenever someone asks for a letter to partners or investors, an annual or interim letter, a first letter, a research note or question-led paper ("why is this company doing X now?"), a monthly or public letter, a public edition of an internal piece, an owner-style letter in the manner of the Nomad letters, or a fix for investment writing that reads like AI. Use it even when the request only says report, write-up, memo or note, as long as the reader is a partner or investor in the firm. Not for social media posts, marketing copy or job applications.
+description: Writes research papers and letters bottom line first, in the candid owner's voice of the Nomad letters, in short sentences, free of the signs of AI writing, and checked against the writer's own house rules. Use it whenever someone asks for a research paper, research note or question-led paper ("why is this company doing X now?"), a letter to partners, investors, members or backers, an annual or interim letter, a first letter, a monthly or public letter, a public edition of an internal piece, an owner-style letter in the manner of the Nomad letters, or a fix for a paper or letter that reads like AI. Use it even when the request only says report, write-up, memo or note, as long as the piece answers a question or reports to readers who will judge it. Not for social media posts, marketing copy or job applications.
 compatibility: Node 18 or later. Google Chrome for the PDF. macOS for the page previews.
 ---
 
 # partner-papers
 
-A firm's papers and letters are the record its partners will judge themselves by in ten years. They must be true, easy to read for partners who read the top first, and plainly written by people. Short sentences help every reader, including readers with dyslexia. This skill rests on three borrowed ideas and three scripts:
+Research papers and letters are the record their writers will be judged by in ten years. They must be true, easy to read for readers who read the top first, and plainly written by people. Short sentences help every reader, including readers with dyslexia. This skill rests on three borrowed ideas and three scripts:
 
 - **Bottom line first** (Barbara Minto's Pyramid Principle). The answer opens the paper and every section.
 - **The owner's candour of the Nomad letters.** The bad number first, mistakes priced, businesses explained through what their customers do, everything judged over years. Take their moves, never their sentences or phrases.
